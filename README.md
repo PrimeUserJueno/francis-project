@@ -8,7 +8,7 @@ I use the phrase synthetic intelligence on purpose. As I use the words, artifici
 
 https://x.com/JuenoMorgTate/status/2025643052874776855
 
-Henri is being built from the ground up, from small biology-inspired circuits composed into a larger system, rather than a mind bolted onto an existing software stack. The first public test of whether Henri is doing useful work is a game of Pong: Henri sees the screen and plays. A public replay is here:
+Henri is being built from the ground up, from small biology-inspired circuits composed into a larger system, rather than a mind bolted onto an existing software stack. The first public test of whether Henri is doing useful work is a game of Pong, and that test was a success. A public replay is here:
 
 https://raw.githack.com/PrimeUserJueno/pong-replay/main/index.html
 

@@ -311,3 +311,35 @@ time {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* #si-vs-ai section (W6) */
+#si-vs-ai .eyebrow {
+  color: var(--amber);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.6rem;
+}
+
+#si-vs-ai .lead {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+}
+
+#si-vs-ai .si-figure {
+  margin: 0 0 1.5rem;
+}
+
+#si-vs-ai .si-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+}
+
+#si-vs-ai .closing {
+  max-width: 48rem;
+  margin-top: 1.5rem;
+}

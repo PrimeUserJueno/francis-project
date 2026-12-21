@@ -365,3 +365,11 @@ time {
   #funding .funding-options { grid-template-columns: minmax(0, 1fr); }
   #funding .budget > div { flex-direction: column; gap: 0.2rem; }
 }
+
+/* SI definition dictionary card (W10) */
+#si-vs-ai .si-dict { margin: 0 0 1.75rem; padding: 1.25rem 1.35rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--amber); }
+#si-vs-ai .si-dict-head { margin: 0 0 0.6rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.75rem; }
+#si-vs-ai .si-dict-term { font-family: "Space Grotesk", system-ui, sans-serif; font-size: 1.35rem; font-weight: 700; color: var(--text); }
+#si-vs-ai .si-dict-ipa { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.95rem; color: var(--muted); }
+#si-vs-ai .si-dict-pos { color: var(--amber); }
+#si-vs-ai .si-dict-def { margin: 0; color: var(--text); max-width: 80ch; }

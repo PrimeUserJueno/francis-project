@@ -343,3 +343,25 @@ time {
   max-width: 48rem;
   margin-top: 1.5rem;
 }
+
+/* #funding section (W9) */
+#funding .lead { max-width: 70ch; margin: 0 0 1.5rem; }
+#funding .funding-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#funding .card .actions { margin-top: 1rem; }
+#funding .funding-budget, #funding .funding-terms { margin-top: 2rem; }
+#funding h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+#funding .budget { margin: 0; border: 1px solid var(--line); background: var(--card); }
+#funding .budget > div { display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.7rem 1rem; border-top: 1px solid rgba(71, 215, 240, 0.18); }
+#funding .budget > div:first-child { border-top: 0; }
+#funding .budget dt { color: var(--text); }
+#funding .budget dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--amber); }
+#funding .budget .sub dt, #funding .budget .total dt { font-weight: 600; }
+#funding .budget .total { border-top: 1px solid var(--line); }
+#funding .budget .total dd { font-weight: 700; }
+#funding .note { margin-top: 0.9rem; color: var(--muted); max-width: 80ch; }
+#funding .funding-terms ul { margin: 0; padding-left: 1.2rem; }
+#funding .funding-terms li + li { margin-top: 0.4rem; }
+@media (max-width: 768px) {
+  #funding .funding-options { grid-template-columns: minmax(0, 1fr); }
+  #funding .budget > div { flex-direction: column; gap: 0.2rem; }
+}

@@ -373,3 +373,16 @@ time {
 #si-vs-ai .si-dict-ipa { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.95rem; color: var(--muted); }
 #si-vs-ai .si-dict-pos { color: var(--amber); }
 #si-vs-ai .si-dict-def { margin: 0; color: var(--text); max-width: 80ch; }
+
+/* #pong-test section (W12) */
+#pong-test .pong-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 2.5rem; align-items: center; }
+#pong-test .pong-copy p + p { margin-top: 1rem; }
+#pong-test .pong-example { margin-top: 1.5rem; padding: 1rem 1.15rem; background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--amber); }
+#pong-test .pong-label { color: var(--text); font-weight: 500; }
+#pong-test .pong-stats { margin-top: 0.4rem; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.95rem; color: var(--amber); font-variant-numeric: tabular-nums; }
+#pong-test .pong-figure { margin: 0; padding: 0.6rem; background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+#pong-test .pong-figure img { display: block; width: 100%; height: auto; }
+@media (max-width: 768px) {
+  #pong-test .pong-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  #pong-test .pong-figure { width: min(100%, 420px); margin-inline: auto; }
+}

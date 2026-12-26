@@ -386,3 +386,7 @@ time {
   #pong-test .pong-grid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   #pong-test .pong-figure { width: min(100%, 420px); margin-inline: auto; }
 }
+
+#pong-test .pong-video { margin: 2rem 0 0; padding: 0.6rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+#pong-test .pong-video video { display: block; width: 100%; height: auto; background: #000; border-radius: 10px; }
+#pong-test .pong-video figcaption { margin: 0.7rem 0.25rem 0.15rem; color: var(--muted); font-size: 0.95rem; }

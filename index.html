@@ -185,6 +185,28 @@
 </figure>
 </div>
 </section>
+<section class="band" id="pong-phase1">
+<div class="wrap">
+<h2>Pong Phase 1: Visual & Head-to-Head Baseline</h2>
+<p><strong>In plain English:</strong> Our first Pong test gave Henri the exact ball and paddle numbers. In Phase 1, we made the game much harder by having Henri play from raw screen pixels—first directly, and then through a small 2D brain-inspired visual layer (166 units)—against conventional AI opponents and control baselines. Adding that tiny visual layer produced a big jump in head-to-head matches: Henri jumped more than fivefold against one conventional AI opponent, beat a second conventional AI opponent more than half the time (55%), and beat a frozen conventional AI opponent nearly three-quarters of the time (72.5%). It still struggled in solo pixel play, against an unpredictable random opponent, and in harder multi-stage tests—which is exactly what we want to see clearly on the table as our Phase 1 starting line before our next core upgrade.</p>
+<h3>The Numbers Behind Phase 1</h3>
+<p>Building on our 9-neuron coordinate Pong test, we completed <strong>Phase 1</strong> of our visual Pong benchmark suite on our current proto-synthetic intelligence (PSI) baseline—testing how the system performs from raw pixels and when paired with a small <strong>2D brain-inspired visual layer (166 units)</strong> across solo play, head-to-head matches, and multi-stage tests. Every benchmark is published honestly, wins and misses alike, as our baseline before our next core architecture upgrade.</p>
+<p>In <strong>168 head-to-head matches</strong> (160 primary matches plus 8 deterministic repeats, 40 matches per opponent), adding the 166-unit 2D brain-inspired visual layer produced major jumps against conventional AI opponents compared to the flat-pixel baseline:</p>
+<ul>
+<li><strong>vs. AI-B:</strong> <strong>27.50% win rate</strong> (11–29–0, mean diff −53.60) vs. 5.00% flat-pixel (2–38–0, −116.10) — a <strong>5.5× win-rate jump</strong></li>
+<li><strong>vs. AI-BH:</strong> <strong>55.00% win rate</strong> (22–18–0, mean diff −25.82) vs. 35.00% flat-pixel (14–26–0, −23.80) — a <strong>majority win rate</strong></li>
+<li><strong>vs. AI-B-frozen:</strong> <strong>72.50% win rate</strong> (29–11–0, mean diff +38.62) vs. 57.50% flat-pixel (23–17–0, +35.25) — <strong>+15 percentage points</strong></li>
+<li><strong>vs. C4 (random control):</strong> <strong>2.50% win rate</strong> (1–39–0, mean diff −65.22) vs. 20.00% flat-pixel (8–31–1, −33.48) — weaker here than flat-pixel</li>
+</ul>
+<p>In <strong>122 solo visual sessions</strong> with the 166-unit visual layer, the active baseline scored <strong>19.72%</strong> vs. <strong>18.21%</strong> for its frozen control (C1) and <strong>24.15%</strong> for the random control (C4). In our <strong>162-session multi-stage benchmark</strong> (independently graded), conventional baselines beat their frozen controls in <strong>3 of 4 stages</strong>, while our current PSI baseline beat its frozen control in <strong>0 of 4 stages</strong>. These results set a clear, transparent bar for Phase 2 after our next core upgrade.</p>
+<div class="actions">
+<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1v/index.html" target="_blank" rel="noopener noreferrer">2D Visual Layer Replay (122 Solo + 168 H2H)</a>
+<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1c/index.html" target="_blank" rel="noopener noreferrer">Flat-Pixel H2H Baseline Replay</a>
+<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1a/index.html" target="_blank" rel="noopener noreferrer">Solo Visual Baseline Replay</a>
+<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1b/index.html" target="_blank" rel="noopener noreferrer">Multi-Stage Benchmark Replay (162 Sessions)</a>
+</div>
+</div>
+</section>
 <section class="band" id="latest">
 <div class="wrap">
 <h2>Latest from X</h2>

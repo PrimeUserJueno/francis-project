@@ -22,6 +22,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* #live-rule-flip: reuse living-glass-brain embed/lead/list/note look without editing style.css */
+#live-rule-flip .lgb-lead { max-width: 70ch; margin: 0 0 1rem; }
+#live-rule-flip .lgb-acts { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+#live-rule-flip .lgb-acts li + li { margin-top: 0.45rem; }
+#live-rule-flip .lgb-note { margin-top: 1.15rem; color: var(--muted); max-width: 80ch; }
+#live-rule-flip .video-embed { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; margin: 0 0 1.25rem; overflow: hidden; background: #0B101B; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+#live-rule-flip .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#live-rule-flip .lrf-copy { margin-top: 1.35rem; padding: 1.15rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+#live-rule-flip .lrf-copy h3 { margin: 0 0 0.7rem; }
+#live-rule-flip .lrf-copy h3 + p, #live-rule-flip .lrf-copy p + p { margin-top: 0.75rem; }
+#live-rule-flip .lrf-copy h3.lrf-break { margin-top: 1.25rem; }
+#live-rule-flip .actions { margin-top: 1.15rem; }
+@media (max-width: 480px) {
+  #live-rule-flip .actions { flex-direction: column; align-items: stretch; }
+  #live-rule-flip .actions .btn { text-align: center; }
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -246,6 +264,37 @@
 </div>
 <p class="lgb-watch"><a href="https://youtu.be/O2p_ps8xqmU" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="https://rumble.com/v7kossq-the-living-glass-brain-412-unit-brain-inspired-circuit-firing-live-the-fran.html" target="_blank" rel="noopener">Watch on Rumble</a></p>
 <p class="lgb-note">Live modular wiring and spike-telemetry milestone ready to plug into our upcoming core upgrade—not a trained-benchmark or "beats AI" claim.</p>
+</div>
+</section>
+
+<section class="band" id="live-rule-flip">
+<div class="wrap">
+<h2>Live Rule-Flip Adaptation — Learning on the Fly With Zero Reset</h2>
+<p class="lgb-lead">412 brain-inspired units · 17,465 real spikes · 40 live trials · Zero offline retraining</p>
+<div class="video-embed">
+<iframe src="https://www.youtube.com/embed/Z3j67Aj-4C8?autoplay=1&mute=1&loop=1&playlist=Z3j67Aj-4C8&playsinline=1&rel=0" title="Live Rule-Flip Adaptation — 412-Unit Brain-Inspired Circuit Re-Learning Live | Henri PSI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>
+</div>
+<div class="actions">
+<a class="btn btn-fill" href="./live-rule-flip/">Explore Interactive Demo</a>
+<a class="btn btn-line" href="https://youtu.be/Z3j67Aj-4C8" target="_blank" rel="noopener">Watch on YouTube</a>
+<a class="btn btn-line" href="https://rumble.com/v7kotly-live-rule-flip-adaptation-412-unit-brain-inspired-circuit-re-learning-live-.html" target="_blank" rel="noopener">Watch on Rumble</a>
+</div>
+<div class="lrf-copy">
+<h3>What You're Watching</h3>
+<p>Most conventional AI models freeze what they know after training—if the rules of a game suddenly flip, they keep making the same mistake until someone stops them and retrains them offline.</p>
+<p>In this 28-second live test, Henri's 412-unit brain-inspired proto-synthetic intelligence (PSI) circuit plays a simple sight-and-sound reaction game with two cues (Cyan flash + high tone vs. Amber flash + low tone) and two choices (Left or Right). Starting from a neutral 50/50 guess on a single fixed seed (<code>seed=42</code>), Henri learns <strong>Rule A</strong> live through real neural spikes. Halfway through (Trial 21), we <strong>silently flip the rules backward</strong>—no warning, no memory wipe, no reset, and no offline retraining. You can watch Henri's old habit fail honestly, see its Prediction and Self-Monitoring layers surge in surprise, and watch the circuit re-wire itself live to master <strong>Rule B</strong>.</p>
+<h3 class="lrf-break">Plain-English Breakdown of Every Number</h3>
+<ol class="lgb-acts">
+<li><strong>17,465 real spikes across 412 units:</strong> Every dot flashing on screen is a real electrical-style spike fired by one of Henri's 412 brain-inspired units across 10 functional layers—no pre-baked animation.</li>
+<li><strong>60% → 100% in Round 1 (90% overall, Trials 1–20):</strong> Henri starts with neutral 50/50 connections (60% over the first 5 trials) and quickly learns Rule A to 100% accuracy over the last 10 trials.</li>
+<li><strong>0% right after the flip (Trials 21–24):</strong> When the rules silently invert at Trial 21, Henri drops to 0% for four trials—honest proof there is no hidden cheat or reset; it genuinely tries its old habit first.</li>
+<li><strong>~70× surprise jump (<code>0.0074</code> → <code>0.5113</code>):</strong> The moment expected rewards stop arriving, the Prediction layer registers a massive mismatch signal.</li>
+<li><strong>3.4× Self-Monitoring surge (<code>13.3</code> → <code>45.5</code> spikes/trial):</strong> Henri's Self-Monitoring layer lights up more than three times harder, flagging that the old habit no longer works.</li>
+<li><strong>+8 trials to first Rule B hit (Trial 28), +11 trials to ≥80% recovery (Trial 31):</strong> With zero reset, live online connection updates flip Henri's behavior from Rule A to Rule B in real time.</li>
+<li><strong>100% on the final 10 trials (65% overall in Round 2):</strong> Including the honest 0% shock period right after the flip, Henri finishes Round 2 at 100% accuracy on the new rules.</li>
+</ol>
+<p class="lgb-note">Honest scope note: This is a controlled 2-choice sight-and-sound continual-adaptation test on one fixed seed (<code>seed=42</code>) demonstrating live zero-reset online learning—not a general benchmark claim or a consciousness claim.</p>
+</div>
 </div>
 </section>
 

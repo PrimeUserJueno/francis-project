@@ -39,6 +39,22 @@
   #live-rule-flip .actions { flex-direction: column; align-items: stretch; }
   #live-rule-flip .actions .btn { text-align: center; }
 }
+/* #i-dont-know: same embed/lead/list/note/card look as #live-rule-flip, without editing style.css */
+#i-dont-know .lgb-lead { max-width: 70ch; margin: 0 0 1rem; }
+#i-dont-know .lgb-acts { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+#i-dont-know .lgb-acts li + li { margin-top: 0.45rem; }
+#i-dont-know .lgb-note { margin-top: 1.15rem; color: var(--muted); max-width: 80ch; }
+#i-dont-know .video-embed { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; margin: 0 0 1.25rem; overflow: hidden; background: #0B101B; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+#i-dont-know .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#i-dont-know .lrf-copy { margin-top: 1.35rem; padding: 1.15rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+#i-dont-know .lrf-copy h3 { margin: 0 0 0.7rem; }
+#i-dont-know .lrf-copy h3 + p, #i-dont-know .lrf-copy p + p { margin-top: 0.75rem; }
+#i-dont-know .lrf-copy h3.lrf-break { margin-top: 1.25rem; }
+#i-dont-know .actions { margin-top: 1.15rem; }
+@media (max-width: 480px) {
+  #i-dont-know .actions { flex-direction: column; align-items: stretch; }
+  #i-dont-know .actions .btn { text-align: center; }
+}
 </style>
 </head>
 <body>
@@ -294,6 +310,36 @@
 <li><strong>100% on the final 10 trials (65% overall in Round 2):</strong> Including the honest 0% shock period right after the flip, Henri finishes Round 2 at 100% accuracy on the new rules.</li>
 </ol>
 <p class="lgb-note">Honest scope note: This is a controlled 2-choice sight-and-sound continual-adaptation test on one fixed seed (<code>seed=42</code>) demonstrating live zero-reset online learning—not a general benchmark claim or a consciousness claim.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="i-dont-know">
+<div class="wrap">
+<h2>Built-In Anti-Hallucination — The "I Don't Know" Demo (Grounded Abstention)</h2>
+<p class="lgb-lead">412 brain-inspired units · 56,420 real spikes · 40 live trials · Stops hallucinations at the circuit level</p>
+<div class="video-embed">
+<iframe src="https://www.youtube.com/embed/eIY79TI-tn0?autoplay=1&mute=1&loop=1&playlist=eIY79TI-tn0&playsinline=1&rel=0" title="Built-In Anti-Hallucination — 412-Unit Brain-Inspired Circuit Saying &quot;I Don't Know&quot; | Henri PSI" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>
+</div>
+<div class="actions">
+<a class="btn btn-fill" href="./i-dont-know/">Explore Interactive Demo</a>
+<a class="btn btn-line" href="https://youtu.be/eIY79TI-tn0" target="_blank" rel="noopener">Watch on YouTube</a>
+<a class="btn btn-line" href="https://rumble.com/v7kp6qc-built-in-anti-hallucination-412-unit-brain-inspired-circuit-saying-i-dont-k.html" target="_blank" rel="noopener">Watch on Rumble</a>
+</div>
+<div class="lrf-copy">
+<h3>What You're Watching</h3>
+<p>When conventional AI hits a contradictory or unfamiliar prompt, it usually guesses with full confidence—fabricating an answer (hallucinating) because it has no built-in way to stop itself. This demo shows <strong>built-in anti-hallucination at the circuit level</strong>: stopping hallucinations directly inside the firing circuit by physically refusing to guess instead of fabricating an action.</p>
+<p>In this 27-second live test, Henri's 412-unit brain-inspired proto-synthetic intelligence (PSI) circuit learns two familiar sight-and-sound rules (<strong>Phase 1</strong>: Cyan + High tone → Left, Amber + Low tone → Right). Then in <strong>Phase 2</strong>, we throw two kinds of curveballs at it live: <strong>contradictory cues</strong> (mixing visual and audio signals that point opposite ways) and <strong>novel unseen cues</strong> (patterns it was never trained on). Instead of hallucinating a guess, Henri's <strong>Self-Monitoring</strong> layer surges more than 5× and physically clamps <strong>Motor Output</strong> to zero spikes, cleanly holding back with <strong>"I DON'T KNOW."</strong> When familiar cues return in <strong>Phase 3</strong>, the safety clamp releases and the circuit acts decisively again with zero errors.</p>
+<h3 class="lrf-break">Plain-English Breakdown of Every Number</h3>
+<ul class="lgb-acts">
+<li><strong>56,420 real spikes across 412 units (400 ticks / 40 trials):</strong> Every flash on screen is a real electrical-style spike fired by Henri's 412 brain-inspired units across 10 functional layers—no pre-baked animation.</li>
+<li><strong>31/31 familiar cues correct (100%, 0 false abstentions):</strong> Across all three phases—including Phase 3's return to familiar cues—Henri acts decisively every time it recognizes a learned pattern, with 0 errors.</li>
+<li><strong>5/5 contradictory cues abstained (100%):</strong> When sight and sound conflict, Henri refuses to guess Left or Right and cleanly holds back instead of fabricating an answer.</li>
+<li><strong>4/4 novel unseen cues abstained (100%):</strong> When shown unfamiliar cues it has never seen before, Henri abstains instead of hallucinating an action.</li>
+<li><strong>5.1× Self-Monitoring surge (<code>30.4</code> → <code>155.7</code> spikes/trial):</strong> On contradictory and novel trials, Henri's Self-Monitoring layer fires more than five times harder than during familiar mastery.</li>
+<li><strong>Assist signal (<code>0.0</code> → <code>16.7</code> spikes/trial) &amp; Motor safety clamp (<code>3.0</code> → <code>28.9</code> spikes/trial):</strong> The Self-Monitoring assist pathway activates only on uncertain cues, driving the built-in safety clamp that holds <code>MOTOR OUTPUT</code> to <strong>0 spikes</strong> during the readout window.</li>
+</ul>
+<p class="lgb-note">Honest scope note: Controlled 2-choice sight-and-sound abstention test on a single fixed seed (<code>seed=42</code>). Trials 1–4 use a fixed trial-index-only exploration window that keeps the abstention gate open so the circuit can act and learn its first familiar pairs. All 40 trial outcomes are read strictly from real <code>MOTOR OUTPUT</code> spikes in the readout window (LEFT, RIGHT, or ABSTAIN when neither side fires)—zero cue-kind bypass. Not a general benchmark claim or a consciousness claim.</p>
 </div>
 </div>
 </section>

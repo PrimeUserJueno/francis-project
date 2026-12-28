@@ -283,7 +283,9 @@
     if (!soundOn || !kind) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (audioCtx.state === "suspended") audioCtx.resume().then(syncSoundBtn).catch(() => {});
+      if (audioCtx.state !== "running") { syncSoundBtn(); return; }
+      syncSoundBtn();
       const now = audioCtx.currentTime;
       const tone = (freq, dur, vol, type, fEnd) => {
         const osc = audioCtx.createOscillator();
@@ -556,10 +558,44 @@
     trail = [];
     applyTick(Math.floor(tickFloat));
   });
-  soundBtn.addEventListener("click", () => {
-    soundOn = !soundOn;
-    soundBtn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
+  function syncSoundBtn() {
+    if (!soundOn) {
+      soundBtn.textContent = "Sound: OFF";
+      soundBtn.classList.remove("active");
+    } else if (!audioCtx || audioCtx.state !== "running") {
+      soundBtn.textContent = "Tap for Sound";
+      soundBtn.classList.remove("active");
+    } else {
+      soundBtn.textContent = "Sound: ON";
+      soundBtn.classList.add("active");
+    }
+  }
+  function unlockAudio() {
+    if (!soundOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume().then(syncSoundBtn).catch(() => {});
+      }
+      syncSoundBtn();
+    } catch (e) {}
+  }
+  ["pointerdown", "touchstart", "click", "keydown"].forEach(ev => {
+    document.addEventListener(ev, (e) => {
+      if (e.target === soundBtn) return;
+      unlockAudio();
+    }, { passive: true });
   });
+  soundBtn.addEventListener("click", () => {
+    if (soundOn && (!audioCtx || audioCtx.state !== "running")) {
+      unlockAudio();
+      return;
+    }
+    soundOn = !soundOn;
+    if (soundOn) unlockAudio();
+    syncSoundBtn();
+  });
+  syncSoundBtn();
 
   let prevTs = null;
   function loop(ts) {

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Francis Project — Visual Pong · Living Glass Brain</title>
+<style>
+  :root { --bg:#0B101B; --panel:rgba(13,21,36,0.92); --card:rgba(15,24,42,0.95); --border:#1E304E;
+    --text:#E2E8F0; --muted:#94A3B8; --cyan:#38BDF8; --teal:#2DD4BF; --amber:#FBBF24; --gold:#FBBF24; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(circle at 50% 30%, #101B30 0%, var(--bg) 72%); color:var(--text);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; min-height:100vh;
+    display:flex; flex-direction:column; padding:14px 18px; gap:12px; }
+  header { display:flex; align-items:center; justify-content:space-between; background:var(--panel);
+    border:1px solid var(--border); border-radius:12px; padding:12px 18px; flex-wrap:wrap; gap:10px; }
+  .title-wrap { display:flex; align-items:center; gap:10px; }
+  .dot { width:12px; height:12px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+  h1 { font-size:16px; letter-spacing:0.4px; font-weight:700; }
+  .pill { font-size:12px; font-weight:700; color:#7DD3FC; background:rgba(14,34,58,0.9);
+    border:1px solid rgba(56,189,248,0.55); border-radius:999px; padding:5px 14px; }
+  .stage-wrap { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:10px; }
+  canvas { width:100%; height:auto; display:block; border-radius:10px; background:#070C15; border:1px solid #1E2E4A; }
+  .controls { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:10px 16px;
+    display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  button { background:#132038; color:var(--text); border:1px solid #294168; border-radius:8px; padding:6px 12px;
+    font-size:12px; font-weight:600; cursor:pointer; }
+  button:hover { border-color:var(--cyan); color:#FFF; }
+  button.active { background:rgba(56,189,248,0.22); border-color:var(--cyan); color:#7DD3FC; }
+  button.guide-btn { border-color:var(--gold); }
+  .scrubber-wrap { flex:1; min-width:180px; display:flex; align-items:center; gap:10px; }
+  input[type="range"] { flex:1; accent-color:var(--cyan); cursor:pointer; }
+  .mono { font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size:12px; }
+  .guide { display:none; background:var(--panel); border:1px solid var(--gold); border-radius:14px; padding:14px 18px; }
+  .guide.open { display:block; }
+  .guide h2 { font-size:17px; color:var(--gold); margin:0 0 6px; }
+  .guide h3 { font-size:14px; margin:10px 0 4px; color:var(--cyan); }
+  .guide p, .guide li { font-size:14px; color:#E2E8F0; line-height:1.4; }
+  .guide ul { padding-left:20px; margin:4px 0; }
+  footer { font-size:12px; color:var(--muted); padding:2px 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="title-wrap"><div class="dot"></div><h1>THE FRANCIS PROJECT — VISUAL PONG · LIVING GLASS BRAIN</h1></div>
+  <div class="pill">BRAIN-INSPIRED PSI · ILLUSTRATIVE REPLAY · v1 → v2 → v3</div>
+</header>
+<div class="controls">
+  <button id="playBtn" class="active">Pause</button>
+  <button class="stgBtn" data-t="4">v1</button>
+  <button class="stgBtn" data-t="20">v2</button>
+  <button class="stgBtn" data-t="36">v3</button>
+  <button class="stgBtn" data-t="53">Summary</button>
+  <div class="scrubber-wrap"><input type="range" id="scrub" min="0" max="600" value="0" /><span class="mono" id="timeLabel"></span></div>
+  <button id="soundBtn">Sound: ON</button>
+  <button id="guideBtn" class="guide-btn" aria-expanded="false" aria-controls="guidePanel">Plain-English Guide · What am I watching?</button>
+</div>
+<div class="stage-wrap"><canvas id="stage" width="1920" height="1080"></canvas></div>
+<section class="guide" id="guidePanel" aria-label="Plain-English Guide">
+  <h2>Plain-English Guide</h2>
+  <h3>What you're watching</h3>
+  <p>A brain-inspired PSI (Synthetic Intelligence) plays Pong using only the raw pixels of the court. The replay walks through three stages: v1 (baseline), v2 (a finer pixel view plus memory and prediction layers) and v3 (a comparator layer added). The layout follows the Living Glass Brain demo.</p>
+  <p>The top strip reads left to right: what came IN (INPUT), what the CIRCUIT did, and the ACTION result. On the right, each dark card is one layer filled with a grid of neuron dots. Layers that fired carry a glowing outline and an ACTIVE badge. Layers that produced zero spikes are marked SILENT. The Comparator is not part of v1 or v2 and is shown as NOT IN that stage. Thin lines join the layers, and small pulses travel across the gaps between them.</p>
+  <p>The Assoc Relay carries the ONLINE PLASTICITY readout that adjusts during play.</p>
+  <p>The court on the left is an illustrative replay: the result files store totals per stage, not a recording of every frame, so the ball motion and the dot firing are drawn illustrations. The hit rates and spike totals are the recorded numbers.</p>
+  <h3>What the numbers mean</h3>
+  <ul id="guideNumbers"></ul>
+  <p>Graded by a separate test process.</p>
+</section>
+<footer>Sources: visual_pong_baseline_results.json (8d2f493c), visual_pong_v2_results.json (8015afba), visual_pong_v3_results.json (6359f876). Works offline.</footer>
+<script id="metrics" type="application/json">{
+  "animation_note": "Illustrative animation driven by aggregate metrics and per-module spike totals; the source JSONs hold no per-tick traces.",
+  "stages": {
+    "v1": {
+      "agent_key": "seh412_current",
+      "aliasing_fraction": 0.057585139318885446,
+      "baselines": {
+        "online_pixel_rl": {
+          "early": 0.20475563909774436,
+          "late": 0.2647556390977443,
+          "late_minus_early": 0.05999999999999994,
+          "overall": 0.23260044523904955,
+          "points_scored_total": 11
+        },
+        "random": {
+          "early": 0.30232905982905983,
+          "late": 0.32628456510809445,
+          "late_minus_early": 0.023955505279034617,
+          "overall": 0.2779629629629629,
+          "points_scored_total": 16
+        }
+      },
+      "coordinates": "none (no ball x/y, no ball velocity, no paddle y)",
+      "has_per_tick_trace": false,
+      "input_desc": "raw downsampled court pixels only: shape (2, 4, 9) = luminance + absolute frame-to-frame motion contrast",
+      "module_spikes": {
+        "arousal": 32128,
+        "assoc": 47747,
+        "auditory": 0,
+        "cross_bind": 0,
+        "meta": 15914,
+        "motor": 59070,
+        "prediction": 0,
+        "reward_tag": 68924,
+        "self_pres": 0,
+        "touch": 0,
+        "valence": 834,
+        "vision": 126238,
+        "working_memory": 0
+      },
+      "psi": {
+        "early": 0.1138095238095238,
+        "late": 0.1454945054945055,
+        "late_minus_early": 0.03168498168498168,
+        "overall": 0.18219328856831854,
+        "points_scored_total": 9
+      },
+      "rallies_per_seed": 48,
+      "retina_grid": "4x9",
+      "runtime_seconds": 20.04,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "sha8": "8d2f493c",
+      "source": "/workspace/prewiring/visual_pong/artifacts/visual_pong_baseline_results.json",
+      "total_spikes": 350855,
+      "unit_total": 412,
+      "verdict": "BASELINE"
+    },
+    "v2": {
+      "agent_key": "seh_v2_current",
+      "aliasing_fraction": 0.0,
+      "baselines": {
+        "online_pixel_rl": {
+          "early": 0.20410256410256408,
+          "late": 0.2994117647058824,
+          "late_minus_early": 0.0953092006033183,
+          "overall": 0.24617640424092038,
+          "points_scored_total": 10
+        },
+        "random": {
+          "early": 0.30232905982905983,
+          "late": 0.32628456510809445,
+          "late_minus_early": 0.023955505279034617,
+          "overall": 0.2779629629629629,
+          "points_scored_total": 16
+        }
+      },
+      "coordinates_fed": false,
+      "has_per_tick_trace": false,
+      "input_desc": "shape (3, 12, 16) raw court pixels (luminance, pos_motion_diff, neg_motion_diff)",
+      "module_spikes": {
+        "arousal": 31506,
+        "assoc": 28943,
+        "auditory": 0,
+        "cross_bind": 31142,
+        "meta": 9646,
+        "motor": 74810,
+        "prediction": 72804,
+        "reward_tag": 56754,
+        "self_pres": 0,
+        "touch": 0,
+        "valence": 18280,
+        "vision": 190344,
+        "working_memory": 184120
+      },
+      "psi": {
+        "early": 0.3215273477812178,
+        "late": 0.24972527472527473,
+        "late_minus_early": -0.07180207305594305,
+        "overall": 0.2885916171749301,
+        "points_scored_total": 13
+      },
+      "rallies_per_seed": 48,
+      "retina_grid": "12x16",
+      "retina_units": 604,
+      "runtime_seconds": 54.213,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "sha8": "8015afba",
+      "source": "/workspace/prewiring/visual_pong_v2/artifacts/visual_pong_v2_results.json",
+      "total_spikes": 698349,
+      "unit_total": 852,
+      "verdict": "DID_NOT_LEARN"
+    },
+    "v3": {
+      "agent_key": "seh_v3_current",
+      "aliasing_fraction": 0.0,
+      "baselines": {
+        "online_mlp_pixel_rl": {
+          "early": 0.16403846153846152,
+          "late": 0.17076923076923078,
+          "late_minus_early": 0.006730769230769229,
+          "overall": 0.20303852544666562,
+          "points_scored_total": 6
+        },
+        "random": {
+          "early": 0.15169413919413918,
+          "late": 0.22992889463477698,
+          "late_minus_early": 0.07823475544063781,
+          "overall": 0.23254622283095103,
+          "points_scored_total": 6
+        }
+      },
+      "comparator_detail": {
+        "dist_band": 18081,
+        "pair_coinc": 48283,
+        "rel_pool": 19695
+      },
+      "comparator_units": 151,
+      "has_per_tick_trace": false,
+      "input_desc": "(3, 12, 16) raw court pixels only (luminance, pos/neg motion-diff); strictly zero hand-fed coordinates",
+      "mlp_hidden_units": 151,
+      "module_spikes": {
+        "arousal": 22644,
+        "assoc": 33947,
+        "auditory": 0,
+        "comparator": 86059,
+        "cross_bind": 28771,
+        "meta": 11314,
+        "motor": 31409,
+        "prediction": 86886,
+        "reward_tag": 0,
+        "self_pres": 0,
+        "touch": 0,
+        "valence": 21073,
+        "vision": 219008,
+        "working_memory": 216775
+      },
+      "psi": {
+        "early": 0.3179901960784314,
+        "late": 0.3758213716108453,
+        "late_minus_early": 0.05783117553241389,
+        "overall": 0.34210099455197496,
+        "points_scored_total": 6
+      },
+      "rallies_per_seed": 48,
+      "retina_grid": "12x16",
+      "runtime_seconds": 84.171,
+      "seeds": [
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "sha8": "6359f876",
+      "source": "/workspace/prewiring/visual_pong_v3/artifacts/visual_pong_v3_results.json",
+      "total_spikes": 757886,
+      "unit_total": 1003,
+      "verdict": "PARTIAL"
+    }
+  },
+  "ticket": "COS-TKT-12281437-PREWIRE-W3"
+}
+</script>
+<script>
+(() => {
+const M = JSON.parse(document.getElementById("metrics").textContent);
+const cv = document.getElementById("stage"), ctx = cv.getContext("2d");
+const FONT = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+const MONO = 'ui-monospace, Menlo, Consolas, monospace';
+const STAGE_RGB = {v1:[56,189,248], v2:[251,191,36], v3:[52,211,153], intro:[56,189,248], summary:[192,132,252]};
+const VERDICT = {v1:"BASELINE", v2:"DID NOT LEARN", v3:"PARTIAL"};
+const PILL = {v1:"STAGE v1 · BASELINE", v2:"STAGE v2 · DID NOT LEARN", v3:"STAGE v3 · PARTIAL"};
+const L = {
+  VISION:[900,148,1396,336,"VISION"], SOUND:[1414,148,1696,336,"SOUND"], TOUCH:[1714,148,1872,336,"TOUCH"],
+  BUS:[900,364,1216,544,"CROSS-MODAL BUS"], MEMORY:[1234,364,1486,544,"WORKING MEMORY"], REWARD:[1504,364,1680,544,"REWARD"],
+  VALENCE:[1698,364,1872,544,"VALENCE"], PREDICTION:[900,572,1170,752,"PREDICTION"], COMPARATOR:[1186,572,1470,752,"COMPARATOR"],
+  META:[1486,572,1872,752,"SELF-MONITORING"], ASSOC:[900,780,1140,976,"ASSOC RELAY"], MOTOR:[1156,780,1560,976,"MOTOR OUTPUT"],
+  AROUSAL:[1576,780,1716,976,"AROUSAL"], SELF_PRES:[1732,780,1872,976,"SELF-PRES."]
+};
+const KEY = {VISION:"vision", SOUND:"auditory", TOUCH:"touch", BUS:"cross_bind", MEMORY:"working_memory", REWARD:"reward_tag",
+  VALENCE:"valence", PREDICTION:"prediction", COMPARATOR:"comparator", META:"meta", ASSOC:"assoc", MOTOR:"motor", AROUSAL:"arousal", SELF_PRES:"self_pres"};
+const UNITS = {VISION:{v1:164,v2:604,v3:604}, SOUND:48, TOUCH:4, SELF_PRES:8, MEMORY:28, REWARD:18, AROUSAL:8, VALENCE:8, ASSOC:12,
+  BUS:28, PREDICTION:16, META:42, MOTOR:28, COMPARATOR:{v1:0,v2:0,v3:151}};
+const COL = {VISION:[56,189,248], SOUND:[45,212,191], TOUCH:[251,113,133], BUS:[129,140,248], MEMORY:[251,191,36], REWARD:[245,158,11],
+  VALENCE:[244,114,182], PREDICTION:[96,165,250], COMPARATOR:[244,114,182], META:[192,132,252], ASSOC:[251,191,36], MOTOR:[52,211,153],
+  AROUSAL:[45,212,191], SELF_PRES:[251,113,133]};
+const EB = [["VISION","BUS"],["SOUND","BUS"],["TOUCH","VALENCE"],["BUS","MEMORY"],["BUS","VALENCE"],["BUS","PREDICTION"],["MEMORY","PREDICTION"],
+  ["MEMORY","REWARD"],["REWARD","VALENCE"],["PREDICTION","META"],["MEMORY","META"],["VALENCE","MOTOR"],["PREDICTION","ASSOC"],["MEMORY","ASSOC"],
+  ["ASSOC","MOTOR"],["META","MOTOR"],["AROUSAL","MOTOR"]];
+const E3 = EB.concat([["VISION","COMPARATOR"],["COMPARATOR","MEMORY"],["COMPARATOR","PREDICTION"],["COMPARATOR","ASSOC"]]);
+const rgba = (c,a) => "rgba("+c[0]+","+c[1]+","+c[2]+","+a+")";
+const fmt4 = x => x.toFixed(4);
+const commas = n => Number(n).toLocaleString("en-US");
+function unitsOf(id, sid){ const u = UNITS[id]; return typeof u === "object" ? u[sid] : u; }
+function stateOf(id, sid){ if (id === "COMPARATOR" && sid !== "v3") return "absent"; return (M.stages[sid].module_spikes[KEY[id]]||0) > 0 ? "active" : "silent"; }
+function stageAt(t){ if (t < 4) return "intro"; if (t < 20) return "v1"; if (t < 36) return "v2"; if (t < 53) return "v3"; return "summary"; }
+function rr(x0,y0,x1,y1,r){ ctx.beginPath(); ctx.roundRect(x0,y0,x1-x0,y1-y0,r); }
+function anchor(id){ const b=L[id]; return [(b[0]+b[2])/2,(b[1]+b[3])/2]; }
+function boxExit(id, tx, ty){ const b=L[id]; const cx=(b[0]+b[2])/2, cy=(b[1]+b[3])/2; const dx=tx-cx, dy=ty-cy; const ts=[];
+  if (Math.abs(dx)>1e-6) ts.push(((dx>0?b[2]:b[0])-cx)/dx); if (Math.abs(dy)>1e-6) ts.push(((dy>0?b[3]:b[1])-cy)/dy);
+  const t=Math.min(...ts.filter(v=>v>0)); return [cx+dx*t, cy+dy*t]; }
+
+function causal(sid){
+  if (sid==="intro") return ["Raw court pixels only","Brain-inspired PSI circuit","Paddle moves: v1 -> v2 -> v3"];
+  const s = sid==="summary" ? "v3" : sid; const o = fmt4(M.stages[s].psi.overall);
+  if (sid==="summary") return ["Raw court pixels only, zero coordinates","Vision -> Comparator -> WM/Pred -> Motor","v3 hit rate "+o+" - PARTIAL"];
+  if (sid==="v1") return ["Raw court pixels, coarse 4x9 view","Vision -> Assoc -> Motor (memory silent)","Hit rate "+o+" - baseline"];
+  if (sid==="v2") return ["Raw court pixels, finer 12x16 retina","Vision -> WM/Pred -> Assoc -> Motor","Hit rate "+o+" - did not learn"];
+  return ["Raw court pixels only, zero coordinates","Vision -> Comparator -> WM/Pred -> Motor","Hit rate "+o+" - PARTIAL"];
+}
+function strip(sid){
+  const c = STAGE_RGB[sid], vals = causal(sid), labs = ["INPUT","CIRCUIT","ACTION"];
+  rr(24,8,1896,80,14); ctx.fillStyle="#090E19"; ctx.fill(); ctx.lineWidth=2; ctx.strokeStyle=rgba(c,0.8); ctx.stroke();
+  ctx.font="700 32px "+FONT;
+  let widths = vals.map((v,i)=>Math.max(ctx.measureText(v).width, 90)+40);
+  const avail = 1872-36-92; const spare = Math.max(0, avail - widths.reduce((a,b)=>a+b,0));
+  widths = widths.map(w=>w+Math.floor(spare/3)); widths[1]+= spare-3*Math.floor(spare/3);
+  let cx = 36;
+  vals.forEach((v,i)=>{
+    const w = widths[i], mid = cx+w/2, isC = i===1;
+    rr(cx,14,cx+w,74,14); ctx.fillStyle = isC ? rgba(c.map(x=>Math.floor(x/4)),1) : "#0F172A"; ctx.fill();
+    ctx.lineWidth = isC?3:2; ctx.strokeStyle = rgba(c, isC?1:0.7); ctx.stroke();
+    ctx.textAlign="center"; ctx.fillStyle=rgba(c,1); ctx.font="700 17px "+FONT; ctx.fillText(labs[i], mid, 32);
+    ctx.fillStyle="#F8FAFC"; ctx.font="700 32px "+FONT; ctx.fillText(v, mid, 66);
+    if (i<2){ ctx.strokeStyle=rgba(c,1); ctx.fillStyle=rgba(c,1); ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(cx+w+6,44); ctx.lineTo(cx+w+34,44); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx+w+30,31); ctx.lineTo(cx+w+44,44); ctx.lineTo(cx+w+30,57); ctx.closePath(); ctx.fill(); }
+    cx += w + 46;
+  });
+  ctx.textAlign="left";
+}
+function grid(id, n){
+  const b=L[id]; const w=(b[2]-b[0])-36; let h=(b[3]-16)-(b[1]+42); if (id==="ASSOC") h-=16;
+  const aspect=Math.max(0.2, w/Math.max(1,h)); let cols=Math.max(1, Math.round(Math.sqrt(n*aspect))); let rows=Math.ceil(n/cols);
+  while (cols>1 && w/Math.max(1,cols-1) < 7){ cols--; rows=Math.ceil(n/cols); }
+  const padX=18; let top=b[1]+42+(id==="ASSOC"?14:0); const bot=b[3]-16;
+  const aw=Math.max(1,(b[2]-b[0])-2*padX), ah=Math.max(1,bot-top);
+  const dx=cols>1?aw/(cols-1):0; let dy=rows>1?ah/(rows-1):0;
+  if (rows>1 && dy>26){ dy=26; top = top + (ah-dy*(rows-1))/2; }
+  const pts=[]; for (let i=0;i<n;i++){ const r=Math.floor(i/cols), c=i%cols;
+    pts.push([Math.round(b[0]+padX+(cols>1?c*dx:aw/2)), Math.round(top+(rows>1?r*dy:ah/2))]); }
+  return pts;
+}
+const posCache = {};
+function positions(sid){ if (posCache[sid]) return posCache[sid]; const p={};
+  for (const id in L) p[id] = stateOf(id,sid)==="absent" ? [] : grid(id, unitsOf(id,sid)); posCache[sid]=p; return p; }
+
+function background(sid, summary){
+  const g = ctx.createRadialGradient(960,486,100,960,486,1100); g.addColorStop(0,"#101B30"); g.addColorStop(1,"#080C14");
+  ctx.fillStyle=g; ctx.fillRect(0,0,1920,1080);
+  const s = M.stages[sid], c = STAGE_RGB[sid];
+  rr(24,92,856,1006,16); ctx.fillStyle="rgba(13,21,36,0.92)"; ctx.fill(); ctx.strokeStyle="#1E304E"; ctx.lineWidth=1; ctx.stroke();
+  ctx.fillStyle="#E2E8F0"; ctx.font="700 18px "+FONT; ctx.fillText(summary ? "RESULTS PANEL" : "LIVE PONG ARENA", 48, 126);
+  const pill = summary ? "SUMMARY · v1 -> v2 -> v3" : PILL[sid]; const pc = summary ? STAGE_RGB.summary : c;
+  ctx.font="700 13px "+FONT; const pw = ctx.measureText(pill).width;
+  rr(834-pw-26,102,834,134,16); ctx.fillStyle=rgba(pc.map(x=>Math.floor(x/6)),1); ctx.fill(); ctx.strokeStyle=rgba(pc,0.86); ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle=rgba(pc,1); ctx.fillText(pill, 834-pw-13, 123);
+  if (!summary){
+    rr(46,144,834,640,12); ctx.fillStyle="#070C15"; ctx.fill(); ctx.strokeStyle="#203452"; ctx.lineWidth=2; ctx.stroke();
+    ctx.strokeStyle="#122033"; ctx.lineWidth=1;
+    for (let i=1;i<8;i++){ const x=46+788*i/8; ctx.beginPath(); ctx.moveTo(x,146); ctx.lineTo(x,638); ctx.stroke(); }
+    for (let i=1;i<6;i++){ const y=144+496*i/6; ctx.beginPath(); ctx.moveTo(48,y); ctx.lineTo(832,y); ctx.stroke(); }
+    ctx.strokeStyle="#334155"; ctx.lineWidth=3; for (let y=160;y<624;y+=30){ ctx.beginPath(); ctx.moveTo(440,y); ctx.lineTo(440,y+15); ctx.stroke(); }
+    rr(46,654,834,762,10); ctx.fillStyle="rgba(11,18,31,0.95)"; ctx.fill(); ctx.strokeStyle="#1C2C46"; ctx.lineWidth=1; ctx.stroke();
+    rr(46,774,834,994,10); ctx.fill(); ctx.stroke();
+  }
+  rr(876,92,1896,1006,16); ctx.fillStyle="rgba(13,21,36,0.92)"; ctx.fill(); ctx.strokeStyle="#1E304E"; ctx.lineWidth=1; ctx.stroke();
+  ctx.fillStyle="#E2E8F0"; ctx.font="700 18px "+FONT; ctx.fillText("LIVING GLASS BRAIN · "+s.unit_total+" UNITS", 900, 126);
+  const nl = Object.keys(L).length - (sid==="v3"?0:1);
+  ctx.fillStyle="#94A3B8"; ctx.font="13px "+FONT; ctx.textAlign="right"; ctx.fillText(nl+" LAYERS · LIVE SPIKE PROPAGATION (ILLUSTRATIVE)", 1872, 124); ctx.textAlign="left";
+  const edges = sid==="v3" ? E3 : EB;
+  ctx.strokeStyle="rgba(30,49,80,0.63)"; ctx.lineWidth=2;
+  edges.forEach(([a,b])=>{ if (stateOf(a,sid)==="absent"||stateOf(b,sid)==="absent") return; const p=anchor(a), q=anchor(b); ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(q[0],q[1]); ctx.stroke(); });
+  const pos = positions(sid);
+  for (const id in L){
+    const b=L[id], st=stateOf(id,sid), col=COL[id], n=unitsOf(id,sid);
+    if (st==="absent"){
+      rr(b[0],b[1],b[2],b[3],12); ctx.fillStyle="#0B111E"; ctx.fill(); ctx.strokeStyle="rgba(60,72,96,0.5)"; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle="#64748B"; ctx.font="700 13px "+FONT; ctx.fillText(b[4], b[0]+12, b[1]+24);
+      ctx.textAlign="center"; ctx.font="700 13px "+MONO; ctx.fillText("NOT IN "+sid.toUpperCase(), (b[0]+b[2])/2, (b[1]+b[3])/2+4);
+      ctx.font="13px "+FONT; ctx.fillText("added in v3", (b[0]+b[2])/2, (b[1]+b[3])/2+28); ctx.textAlign="left"; continue;
+    }
+    rr(b[0],b[1],b[2],b[3],12); ctx.fillStyle="rgba(15,24,42,0.95)"; ctx.fill(); ctx.strokeStyle=rgba(col, st==="active"?0.37:0.18); ctx.lineWidth=1; ctx.stroke();
+    ctx.strokeStyle=rgba(col, st==="active"?0.7:0.27); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(b[0]+12,b[1]+1); ctx.lineTo(b[2]-12,b[1]+1); ctx.stroke();
+    ctx.fillStyle = st==="active" ? "#E2E8F0" : "#78869C"; ctx.font = "700 "+(["AROUSAL","SELF_PRES","TOUCH"].includes(id)?12:13)+"px "+FONT; ctx.fillText(b[4], b[0]+12, b[1]+24);
+    ctx.textAlign="right"; ctx.fillStyle=rgba(col, st==="active"?0.86:0.43); ctx.font="700 13px "+MONO; ctx.fillText(n+"u", b[2]-12, b[1]+24); ctx.textAlign="left";
+    ctx.fillStyle = st==="active" ? "#22314C" : "#1A2438"; const r = n<300?3:2;
+    pos[id].forEach(p=>{ ctx.beginPath(); ctx.arc(p[0],p[1],r,0,6.2832); ctx.fill(); });
+    if (id==="ASSOC"){ ctx.fillStyle=rgba([251,191,36], st==="active"?0.9:0.47); ctx.font="700 11px "+FONT; ctx.fillText("ONLINE PLASTICITY readout", b[0]+12, b[1]+38); }
+    if (st==="silent"){ const lab="SILENT · 0 spikes"; ctx.font="700 11px "+FONT; const lw=ctx.measureText(lab).width;
+      rr(b[2]-8-lw-14, b[3]-27, b[2]-8, b[3]-7, 10); ctx.fillStyle="#141C2C"; ctx.fill(); ctx.strokeStyle="rgba(80,94,118,0.8)"; ctx.lineWidth=1; ctx.stroke();
+      ctx.fillStyle="#94A3B8"; ctx.fillText(lab, b[2]-8-lw-7, b[3]-13); }
+  }
+  rr(24,1020,1896,1066,10); ctx.fillStyle="rgba(15,23,42,0.92)"; ctx.fill(); ctx.strokeStyle="#1E304E"; ctx.lineWidth=1; ctx.stroke();
+  ctx.fillStyle="#94A3B8"; ctx.font="700 13px "+MONO; ctx.textAlign="right"; ctx.fillText("ILLUSTRATIVE REPLAY · 60 FPS · 1080P", 1872, 1048); ctx.textAlign="left";
+}
+function glow(x,y,col,rad,k){ if (k<=0.02) return; const g=ctx.createRadialGradient(x,y,0,x,y,rad);
+  g.addColorStop(0, rgba([255,255,255], Math.min(1,k))); g.addColorStop(0.25, rgba(col, Math.min(1,0.9*k))); g.addColorStop(1, rgba(col,0));
+  ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,rad,0,6.2832); ctx.fill(); }
+function spotlight(id, pulse){
+  const b=L[id], c=COL[id];
+  [[7,0.16],[5,0.31],[3,0.55]].forEach(([k,a])=>{ rr(b[0]-k,b[1]-k,b[2]+k,b[3]+k,12+k); ctx.strokeStyle=rgba(c, a*(0.75+0.25*pulse)); ctx.lineWidth=2; ctx.stroke(); });
+  rr(b[0]-1,b[1]-1,b[2]+1,b[3]+1,13); ctx.strokeStyle="rgba(255,255,255,0.92)"; ctx.lineWidth=2; ctx.stroke();
+  rr(b[0]+1,b[1]+1,b[2]-1,b[3]-1,11); ctx.strokeStyle=rgba(c,1); ctx.lineWidth=3; ctx.stroke();
+  ctx.font="700 13px "+FONT; const tw=ctx.measureText("ACTIVE").width, bw=tw+18, bh=22, bx1=b[2]-8, by1=b[3]-7;
+  rr(bx1-bw, by1-bh, bx1, by1, 11); ctx.fillStyle=rgba(c,0.94); ctx.fill(); ctx.strokeStyle="rgba(255,255,255,0.86)"; ctx.lineWidth=1; ctx.stroke();
+  ctx.fillStyle="#080C16"; ctx.fillText("ACTIVE", bx1-bw+9, by1-6);
+}
+function mulberry(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function court(sid, prog){
+  const s=M.stages[sid], c=STAGE_RGB[sid]; const u=prog*6, k=Math.floor(u), ph=u-k; const rnd=mulberry(1000+k+10*({v1:1,v2:2,v3:3}[sid]));
+  const hit = rnd() < s.psi.overall; const yt = 0.18+0.64*rnd(); let bx, by;
+  if (ph<0.55){ bx=0.92-(0.87)*(ph/0.55); by=0.5+(yt-0.5)*(ph/0.55)+0.08*Math.sin(ph*9+k); }
+  else { const q=(ph-0.55)/0.45; bx=0.05+(hit?0.95:0)*q; by=yt+(0.5-yt)*q*0.6; }
+  by=Math.min(0.95,Math.max(0.05,by)); let err=(1-s.psi.overall)*0.22*Math.sin(k*2.3+prog*5); if(!hit && ph>0.35) err += 0.16*(k%2?1:-1);
+  const ay = ph>0.1 ? Math.min(0.9,Math.max(0.1,yt+err)) : 0.5, oy=Math.min(0.9,Math.max(0.1,by));
+  const px=(nx,ny)=>[68+nx*744, 162+ny*460];
+  let p=px(0.03,ay); rr(p[0]-8,p[1]-42,p[0]+8,p[1]+42,5); ctx.fillStyle=rgba(c,1); ctx.fill();
+  p=px(0.97,oy); rr(p[0]-8,p[1]-42,p[0]+8,p[1]+42,5); ctx.fillStyle="#94A3B8"; ctx.fill();
+  p=px(bx,by); glow(p[0],p[1],[253,224,71],22,0.6); ctx.fillStyle="#FDE047"; ctx.beginPath(); ctx.arc(p[0],p[1],10,0,6.2832); ctx.fill();
+  ctx.font="700 13px "+MONO; ctx.fillStyle=rgba(c,1); ctx.fillText("brain-inspired PSI paddle", 60, 630);
+  ctx.fillStyle="#94A3B8"; ctx.textAlign="right"; ctx.fillText("tracker opponent", 820, 630); ctx.textAlign="left";
+  ctx.fillText("ILLUSTRATIVE REPLAY · raw-pixel court", 60, 166);
+  if (ph>=0.55 && ph<0.70){ ctx.font="700 30px "+FONT; ctx.textAlign="center"; ctx.fillStyle = hit ? "#34D399" : "#FB7185"; ctx.fillText("PADDLE "+(hit?"RETURN":"MISS"), 440, 186); ctx.textAlign="left"; }
+}
+const EX = {v1:["V1 · BASELINE","Coarse 4x9 pixel view. Working Memory and Prediction fire zero spikes. The paddle misses most balls."],
+  v2:["V2 · DID NOT LEARN","Finer 12x16 retina; Working Memory and Prediction now fire. Hit rate rises early, then falls late."],
+  v3:["V3 · PARTIAL","A Comparator layer is added. Late hit rate rises above early, but v3 lost all 5 matches."]};
+function explain(sid){
+  const c=STAGE_RGB[sid], s=M.stages[sid], p=s.psi;
+  ctx.font="700 16px "+FONT; ctx.fillStyle=rgba(c,1); ctx.fillText(EX[sid][0], 62, 684);
+  ctx.font="700 13px "+MONO; ctx.fillStyle="#94A3B8"; ctx.textAlign="right"; ctx.fillText("Graded by a separate test process", 818, 684); ctx.textAlign="left";
+  ctx.font="15px "+FONT; ctx.fillStyle="#CBD5E1"; const words=EX[sid][1].split(" "); let line="", y=712;
+  words.forEach(w=>{ const t=(line+" "+w).trim(); if (ctx.measureText(t).width>750){ ctx.fillText(line,62,y); y+=22; line=w; } else line=t; });
+  ctx.fillText(line,62,y);
+  ctx.font="700 13px "+MONO; ctx.fillStyle="#94A3B8";
+  ctx.fillText("early "+fmt4(p.early)+"   late "+fmt4(p.late)+"   late - early "+(p.late_minus_early>=0?"+":"")+p.late_minus_early.toFixed(4)+"   source "+s.sha8, 62, 752);
+}
+function rows(sid){ const s=M.stages[sid], b=s.baselines;
+  const bl = b.online_mlp_pixel_rl ? ["Conventional AI baseline (MLP)", b.online_mlp_pixel_rl.overall] : ["Online pixel-RL baseline", b.online_pixel_rl.overall];
+  return [["brain-inspired PSI "+sid, s.psi.overall, STAGE_RGB[sid]], [bl[0], bl[1], [148,163,184]], ["Random", b.random.overall, [100,116,139]]]; }
+function bars(x0,x1,y,rs,title,grow,rowH){
+  if (title){ ctx.font="700 13px "+FONT; ctx.fillStyle="#2DD4BF"; ctx.fillText(title, x0, y+12); } y+=28;
+  const vmax=Math.max(0.5, Math.max(...rs.map(r=>r[1]))*1.15);
+  rs.forEach(([lab,v,c])=>{
+    ctx.font="700 15px "+FONT; ctx.fillStyle="#E2E8F0"; ctx.fillText(lab, x0, y+14);
+    ctx.font="700 16px "+MONO; ctx.fillStyle=rgba(c,1); ctx.textAlign="right"; ctx.fillText(fmt4(v), x1, y+14); ctx.textAlign="left";
+    rr(x0,y+24,x1,y+42,8); ctx.fillStyle="#141E30"; ctx.fill();
+    const bw=(x1-x0)*(v/vmax)*Math.max(0,Math.min(1,grow)); if (bw>4){ rr(x0,y+24,x0+bw,y+42,8); ctx.fillStyle=rgba(c,1); ctx.fill(); }
+    y+=rowH; });
+  return y;
+}
+function summary(t){
+  rr(46,144,834,994,12); ctx.fillStyle="#070C15"; ctx.fill(); ctx.strokeStyle="#203452"; ctx.lineWidth=2; ctx.stroke();
+  ctx.font="700 18px "+FONT; ctx.fillStyle="#E2E8F0"; ctx.fillText("RESULTS · HIT RATE BY STAGE", 70, 180);
+  ctx.font="700 13px "+MONO; ctx.fillStyle="#94A3B8"; ctx.fillText("ILLUSTRATIVE REPLAY · numbers from the recorded result files", 70, 204);
+  const grow=Math.min(1,(t-53)/1.5); let y=226;
+  ["v1","v2","v3"].forEach(sid=>{ const s=M.stages[sid];
+    ctx.font="700 16px "+FONT; ctx.fillStyle=rgba(STAGE_RGB[sid],1); ctx.fillText(sid.toUpperCase()+" · "+VERDICT[sid], 70, y+14);
+    const d=s.psi.late_minus_early; ctx.font="700 13px "+MONO; ctx.fillStyle="#94A3B8"; ctx.textAlign="right"; ctx.fillText("late - early "+(d>=0?"+":"")+d.toFixed(4), 810, y+14); ctx.textAlign="left";
+    y = bars(70,810,y+26,rows(sid),"",grow,58)-8; });
+  ctx.font="700 13px "+MONO; ctx.fillStyle="#94A3B8"; ctx.fillText("Graded by a separate test process", 70, 976);
+}
+
+// animation state, advanced in fixed 1/60 s steps so it matches the video pacing
+let simFrame = -1, curBrain = null, act = {}, pulses = [], rnd = mulberry(7), activeDots = 0;
+function resetBrain(bs){ curBrain = bs; act = {}; pulses = []; rnd = mulberry(7); const pos = positions(bs);
+  for (const id in pos) act[id] = new Float32Array(pos[id].length); }
+function rate(id, bs){ const sp = M.stages[bs].module_spikes; const mx = Math.max(1, ...Object.values(sp).map(Number)); const v = Number(sp[KEY[id]]||0); return v<=0 ? 0 : 0.10+0.35*(v/mx); }
+function stepBrain(fi, bs){
+  if (bs !== curBrain) resetBrain(bs);
+  for (const id in act) for (let i=0;i<act[id].length;i++) act[id][i]*=0.86;
+  if (fi % 4 === 0){ const edges = bs==="v3"?E3:EB;
+    for (const id in act){ const a=act[id]; if (!a.length || rate(id,bs)<=0) continue;
+      const k=Math.max(1, Math.round(a.length*rate(id,bs)*0.35));
+      for (let j=0;j<k;j++) a[Math.floor(rnd()*a.length)] = 1.0;
+      edges.forEach(([s,d])=>{ if (s===id && rate(d,bs)>0 && rnd()<0.5) pulses.push({s, d, p:0}); }); }
+  }
+  if (pulses.length>60) pulses = pulses.slice(-60);
+}
+function paintBrain(bs, advance){
+  const pos = positions(bs); activeDots = 0;
+  for (const id in act){ const a=act[id]; for (let i=0;i<a.length;i++) if (a[i]>0.06){ glow(pos[id][i][0], pos[id][i][1], COL[id], id && unitsOf(id,bs)<300 ? 11 : 7, a[i]); activeDots++; } }
+  const nxt=[];
+  pulses.forEach(ep=>{ if (advance) ep.p += 0.065; if (ep.p<=1.0){ const a=anchor(ep.s), b=anchor(ep.d); const s=boxExit(ep.s,b[0],b[1]), e=boxExit(ep.d,a[0],a[1]);
+      glow(s[0]+(e[0]-s[0])*ep.p, s[1]+(e[1]-s[1])*ep.p, COL[ep.s], 10, 0.95*(1-0.35*ep.p)); nxt.push(ep); } });
+  pulses = nxt;
+}
+function drawAt(t){
+  const fi = Math.max(0, Math.min(3599, Math.floor(t*60)));
+  const sid = stageAt(fi/60); const bs = (sid==="v1"||sid==="v2"||sid==="v3") ? sid : (sid==="intro" ? "v1" : "v3");
+  if (fi < simFrame || fi - simFrame > 120){ simFrame = -1; curBrain = null; }
+  if (simFrame < 0){ for (let f=0; f<=fi; f++){ stepBrain(f, brainOf(f)); if (f<fi) pulses.forEach(e=>e.p+=0.065); pulses = pulses.filter(e=>e.p+0.065<=1.0 || f===fi); } simFrame = fi; }
+  else { for (let f=simFrame+1; f<=fi; f++){ stepBrain(f, brainOf(f)); if (f<fi){ pulses.forEach(e=>e.p+=0.065); pulses = pulses.filter(e=>e.p<=1.0);} } simFrame = fi; }
+  background(bs, sid==="summary");
+  paintBrain(bs, true);
+  const pulse = 0.5+0.5*Math.sin(fi*0.10);
+  for (const id in L) if (stateOf(id,bs)==="active") spotlight(id, pulse);
+  let label, total;
+  if (sid==="summary"){ summary(fi/60); strip("summary"); label="SUMMARY · v1 BASELINE -> v2 DID NOT LEARN -> v3 PARTIAL"; total=M.stages.v3.total_spikes; }
+  else if (sid==="intro"){ ctx.font="700 44px "+FONT; ctx.fillStyle="#F8FAFC"; ctx.fillText("VISUAL PONG", 70, 340);
+    ctx.font="700 30px "+FONT; ctx.fillStyle="#38BDF8"; ctx.fillText("brain-inspired PSI · v1 -> v2 -> v3", 70, 392);
+    ctx.font="700 16px "+FONT; ctx.fillStyle="#94A3B8"; ctx.fillText("ILLUSTRATIVE REPLAY", 70, 436);
+    ctx.font="15px "+FONT; ctx.fillText("Graded by a separate test process", 70, 464);
+    strip("intro"); label="INTRO"; total=M.stages.v1.total_spikes; }
+  else { const rng = {v1:[4,20], v2:[20,36], v3:[36,53]}[sid]; const prog = Math.max(0, Math.min(1, (fi/60 - rng[0])/(rng[1]-rng[0])));
+    court(sid, prog); explain(sid); bars(62, 818, 786, rows(sid), "HIT RATE · OVERALL, ALL SEEDS", Math.min(1, prog*3), 64);
+    strip(sid); label = PILL[sid]; total = M.stages[sid].total_spikes; }
+  ctx.font="700 13px "+MONO; ctx.fillStyle="#E2E8F0";
+  ctx.fillText("TICK "+String(fi+1).padStart(4,"0")+"/3600   |   ILLUSTRATIVE ACTIVE DOTS: "+String(activeDots).padStart(3,"0")+"   |   REAL SPIKES, ALL SEEDS: "+commas(total)+"   |   "+label, 48, 1048);
+}
+function brainOf(f){ const s = stageAt(f/60); return (s==="v1"||s==="v2"||s==="v3") ? s : (s==="intro" ? "v1" : "v3"); }
+
+// ---------- playback with Android rAF dt clamp ----------
+let t = 0, playing = true, prevTs = null;
+const scrub = document.getElementById("scrub"), timeLabel = document.getElementById("timeLabel"), playBtn = document.getElementById("playBtn");
+function loop(ts){
+  const dt = prevTs === null ? 0 : Math.max(0, Math.min(0.1, (ts - prevTs) / 1000));
+  prevTs = ts;
+  if (playing){ t += dt; if (t >= 60) t -= 60; }
+  drawAt(t);
+  scrub.value = Math.round(t*10);
+  timeLabel.textContent = t.toFixed(1) + " s / 60.0 s";
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+playBtn.addEventListener("click", ()=>{ playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; playBtn.classList.toggle("active", playing); });
+scrub.addEventListener("input", ()=>{ t = Number(scrub.value)/10; });
+document.querySelectorAll(".stgBtn").forEach(b => b.addEventListener("click", ()=>{ t = Number(b.dataset.t); }));
+
+// ---------- mobile Web Audio unlock on first touch ----------
+let audioCtx = null, soundOn = true, lastStage = null;
+function unlockAudio(){
+  try { if (!audioCtx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+    if (audioCtx && audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {}
+}
+["pointerdown", "touchstart", "click", "keydown"].forEach(ev => window.addEventListener(ev, unlockAudio, { once: true, passive: true }));
+const soundBtn = document.getElementById("soundBtn");
+soundBtn.addEventListener("click", ()=>{ soundOn = !soundOn; soundBtn.textContent = "Sound: " + (soundOn ? "ON" : "OFF"); if (soundOn) unlockAudio(); });
+function chime(freq){ if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.frequency.value = freq; o.type = "sine";
+  g.gain.setValueAtTime(0.0001, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime+0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+0.35); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+0.4); }
+setInterval(()=>{ const s = stageAt(t); if (lastStage !== null && s !== lastStage) chime({v1:440, v2:523, v3:659, summary:784, intro:392}[s]); lastStage = s; }, 100);
+
+// ---------- guide ----------
+const guideBtn = document.getElementById("guideBtn"), guidePanel = document.getElementById("guidePanel");
+guideBtn.addEventListener("click", ()=>{ const open = guidePanel.classList.toggle("open"); guideBtn.setAttribute("aria-expanded", open ? "true" : "false"); });
+const ul = document.getElementById("guideNumbers");
+["v1","v2","v3"].forEach(sid=>{ const s = M.stages[sid]; const li = document.createElement("li");
+  const base = rows(sid)[1];
+  li.textContent = sid + " (" + VERDICT[sid] + "): brain-inspired PSI hit rate " + fmt4(s.psi.overall) + ", " + base[0] + " " + fmt4(base[1]) + ", Random " + fmt4(s.baselines.random.overall) +
+    ". Late minus early " + (s.psi.late_minus_early>=0?"+":"") + s.psi.late_minus_early.toFixed(4) + ". Circuit units " + s.unit_total + ". Real spikes, all seeds: " + commas(s.total_spikes) + ".";
+  ul.appendChild(li); });
+})();
+</script>
+</body>
+</html>

@@ -561,15 +561,15 @@
     soundBtn.textContent = soundOn ? "Sound: ON" : "Sound: OFF";
   });
 
-  let prevTs = performance.now();
+  let prevTs = null;
   function loop(ts) {
-    const dt = Math.min(0.1, (ts - prevTs) / 1000);
+    const dt = prevTs === null ? 0 : Math.max(0, Math.min(0.1, (ts - prevTs) / 1000));
     prevTs = ts;
     if (playing) {
       tickFloat += dt * 10.0 * speed;
       if (tickFloat >= TICKS.length) { tickFloat = 0; trail = []; }
     }
-    const ti = Math.floor(tickFloat) % TICKS.length;
+    const ti = ((Math.floor(tickFloat) % TICKS.length) + TICKS.length) % TICKS.length;
     const sub = tickFloat - Math.floor(tickFloat);
     if (ti !== lastTickInt) { lastTickInt = ti; applyTick(ti); }
     drawArena(ti, sub);

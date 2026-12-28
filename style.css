@@ -390,3 +390,27 @@ time {
 #pong-test .pong-video { margin: 2rem 0 0; padding: 0.6rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
 #pong-test .pong-video video { display: block; width: 100%; height: auto; background: #000; border-radius: 10px; }
 #pong-test .pong-video figcaption { margin: 0.7rem 0.25rem 0.15rem; color: var(--muted); font-size: 0.95rem; }
+
+/* Hybrid declutter + Living Glass Brain (W19/W20) */
+details.fold { margin-top: 1rem; border: 1px solid var(--line); background: var(--card); }
+details.fold > summary { cursor: pointer; list-style: none; padding: 0.9rem 1.05rem; color: var(--text); font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; line-height: 1.35; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary::before { content: "+"; display: inline-block; width: 1.1rem; color: var(--cyan); }
+details.fold[open] > summary::before { content: "–"; }
+details.fold > summary:hover { color: var(--cyan); }
+details.fold .fold-body { padding: 0 1.05rem 1.05rem; }
+details.fold .fold-body > p + p, details.fold .fold-body > ul, details.fold .fold-body > h3 { margin-top: 1rem; }
+details.fold .cards { margin-top: 0.4rem; }
+.proof-lead { max-width: 75ch; }
+#pong-phase1 .actions { margin-top: 1.25rem; }
+#pong-phase1 details.fold { margin-top: 1.5rem; }
+#living-glass-brain .lgb-lead { max-width: 70ch; margin: 0 0 1rem; }
+#living-glass-brain .lgb-acts { margin: 0; padding-left: 1.25rem; }
+#living-glass-brain .lgb-acts li + li { margin-top: 0.45rem; }
+#living-glass-brain .lgb-note { margin-top: 1.15rem; color: var(--muted); max-width: 80ch; }
+@media (max-width: 480px) {
+  details.fold > summary { padding: 0.8rem 0.85rem; font-size: 0.98rem; }
+  details.fold .fold-body { padding: 0 0.85rem 0.9rem; }
+  #pong-phase1 .actions, #living-glass-brain .actions { flex-direction: column; align-items: stretch; }
+  #pong-phase1 .actions .btn, #living-glass-brain .actions .btn { text-align: center; }
+}

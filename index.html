@@ -56,9 +56,14 @@
 <section class="band" id="our-story">
 <div class="wrap">
 <h2>Francis and Henri</h2>
+<details class="fold">
+<summary>Our Story — Francis &amp; Henri: the project is named for two cats who mattered deeply to Jueno.</summary>
+<div class="fold-body">
 <p>The Francis Project is named after Francis, a cat Jueno raised from the time he was a week old. "He was like my own kid, I loved him and he loved me," Jueno wrote. They were together for 15 years before he passed.</p>
 <p>Henri is named after another dear friend, a very loving cat named Henri—pronounced "on-ree," because he was very ornery. Both names honor cats who mattered deeply to Jueno.</p>
 <p>The project carries those names in their honor. Our aim is to build Henri—an early brain-inspired proto-synthetic intelligence (PSI)—as a step toward Francis, the synthetic intelligence the project is working toward.</p>
+</div>
+</details>
 </div>
 </section>
 <section class="band" id="building">
@@ -97,6 +102,9 @@
 <figure class="si-figure">
 <img src="si-vs-ai-fight-match.png" width="1280" height="720" alt="Fight-match poster: a blue crystal monolith labeled AI on the left faces a dark robot with a glowing orange core labeled SYNTHETIC INTELLIGENCE on the right, split by lightning and sparks with VS in the center." loading="lazy">
 </figure>
+<details class="fold">
+<summary>Why synthetic intelligence: live learning, persistent memory, and a brain-inspired design built from small circuits up.</summary>
+<div class="fold-body">
 <div class="cards">
 <article class="card">
 <h3>Continuous, live learning</h3>
@@ -125,14 +133,21 @@
 </div>
 <p class="closing">Standard AI will still have its uses. The aim is not to replace it, but to pair it with a persistent, brain-inspired mind that learns, remembers and keeps its character over time. Early days. Building it in public.</p>
 </div>
+</details>
+</div>
 </section>
 <section class="band" id="hallucinations">
 <div class="wrap">
 <h2>Why We Believe SI Can Dramatically Reduce "Hallucinations"</h2>
+<details class="fold">
+<summary>Why not just LLMs: we are designing SI to stay grounded in live input and real memories, not an already-proven benchmark claim.</summary>
+<div class="fold-body">
 <p>Standard AI models do not literally hallucinate. They run next-word prediction chains without a built-in sense of ground truth—so when a prompt drifts beyond what their training patterns cover, they keep generating plausible-sounding continuations with the exact same confidence as verified facts.</p>
 <p>We are designing our brain-inspired synthetic intelligence on a fundamentally different paradigm. Rather than generating answers by predicting the next likely token, the system is designed to be grounded in live sensory input and real memories. When incoming patterns do not match what it actually knows, we are designing it to naturally stay quiet or signal uncertainty instead of guessing—and to update directly from live feedback when it gets something wrong.</p>
 <p>True intelligence still needs imagination to plan and solve new problems, so we do not want to eliminate imagination—we want to separate it from fact. Our design pairs imagination with an engineered, tunable boundary between imagined possibilities and verified reality, backed by source-tagged memories and confidence checks.</p>
 <p>This is what we believe this architecture will make possible and what we are building toward—not an already-proven benchmark claim. We are testing the foundations step by step in public, starting from small brain-inspired circuits up.</p>
+</div>
+</details>
 </div>
 </section>
 <section class="band" id="progress">
@@ -188,6 +203,16 @@
 <section class="band" id="pong-phase1">
 <div class="wrap">
 <h2>Pong Phase 1: Visual & Head-to-Head Baseline</h2>
+<p class="proof-lead">Phase 1 visual baseline: with a small 2D brain-inspired visual layer (166 units), head-to-head win rates were <strong>27.50%</strong> vs. AI-B (a <strong>5.5×</strong> jump), <strong>55.00%</strong> vs. AI-BH, and <strong>72.50%</strong> vs. AI-B-frozen. Solo pixel play and the random control stayed weak. This is the starting line before our next core upgrade.</p>
+<div class="actions">
+<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1v/index.html" target="_blank" rel="noopener noreferrer">2D Visual Layer Replay (122 Solo + 168 H2H)</a>
+<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1c/index.html" target="_blank" rel="noopener noreferrer">Flat-Pixel H2H Baseline Replay</a>
+<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1a/index.html" target="_blank" rel="noopener noreferrer">Solo Visual Baseline Replay</a>
+<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1b/index.html" target="_blank" rel="noopener noreferrer">Multi-Stage Benchmark Replay (162 Sessions)</a>
+</div>
+<details class="fold">
+<summary>Full Phase 1 Tables &amp; Replay Guide: headline wins, misses, and how the four replay viewers fit together.</summary>
+<div class="fold-body">
 <p><strong>In plain English:</strong> Our first Pong test gave Henri the exact ball and paddle numbers. In Phase 1, we made the game much harder by having Henri play from raw screen pixels—first directly, and then through a small 2D brain-inspired visual layer (166 units)—against conventional AI opponents and control baselines. Adding that tiny visual layer produced a big jump in head-to-head matches: Henri jumped more than fivefold against one conventional AI opponent, beat a second conventional AI opponent more than half the time (55%), and beat a frozen conventional AI opponent nearly three-quarters of the time (72.5%). It still struggled in solo pixel play, against an unpredictable random opponent, and in harder multi-stage tests—which is exactly what we want to see clearly on the table as our Phase 1 starting line before our next core upgrade.</p>
 <h3>The Numbers Behind Phase 1</h3>
 <p>Building on our 9-neuron coordinate Pong test, we completed <strong>Phase 1</strong> of our visual Pong benchmark suite on our current proto-synthetic intelligence (PSI) baseline—testing how the system performs from raw pixels and when paired with a small <strong>2D brain-inspired visual layer (166 units)</strong> across solo play, head-to-head matches, and multi-stage tests. Every benchmark is published honestly, wins and misses alike, as our baseline before our next core architecture upgrade.</p>
@@ -199,14 +224,27 @@
 <li><strong>vs. C4 (random control):</strong> <strong>2.50% win rate</strong> (1–39–0, mean diff −65.22) vs. 20.00% flat-pixel (8–31–1, −33.48) — weaker here than flat-pixel</li>
 </ul>
 <p>In <strong>122 solo visual sessions</strong> with the 166-unit visual layer, the active baseline scored <strong>19.72%</strong> vs. <strong>18.21%</strong> for its frozen control (C1) and <strong>24.15%</strong> for the random control (C4). In our <strong>162-session multi-stage benchmark</strong> (independently graded), conventional baselines beat their frozen controls in <strong>3 of 4 stages</strong>, while our current PSI baseline beat its frozen control in <strong>0 of 4 stages</strong>. These results set a clear, transparent bar for Phase 2 after our next core upgrade.</p>
-<div class="actions">
-<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1v/index.html" target="_blank" rel="noopener noreferrer">2D Visual Layer Replay (122 Solo + 168 H2H)</a>
-<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1c/index.html" target="_blank" rel="noopener noreferrer">Flat-Pixel H2H Baseline Replay</a>
-<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1a/index.html" target="_blank" rel="noopener noreferrer">Solo Visual Baseline Replay</a>
-<a class="btn btn-fill" href="https://raw.githack.com/PrimeUserJueno/pong-replay/main/p1b/index.html" target="_blank" rel="noopener noreferrer">Multi-Stage Benchmark Replay (162 Sessions)</a>
 </div>
+</details>
 </div>
 </section>
+<section class="band" id="living-glass-brain">
+<div class="wrap">
+<h2>The Living Glass Brain — 412-Unit Modular Circuit</h2>
+<p class="lgb-lead">17,808 real spikes across 240 ticks and 412 brain-inspired units (10 functional layers, 4 acts).</p>
+<ol class="lgb-acts">
+<li><strong>Act 1 — Approach Cue:</strong> Sight and sound cues drive a smooth approach.</li>
+<li><strong>Act 2 — Hazard Touch &amp; Recoil:</strong> Hazard contact triggers a clean recoil.</li>
+<li><strong>Act 3 — Working-Memory Hold:</strong> After the target cue fades, working memory holds a persistent trace.</li>
+<li><strong>Act 4 — Novel-Pattern Hesitation:</strong> Self-monitoring flags a conflicting novel pattern, pauses, and recovers.</li>
+</ol>
+<div class="actions">
+<a class="btn btn-fill" href="https://francissi.com/living-glass-brain/" target="_blank" rel="noopener">Explore the Interactive 412-Unit Viewer</a>
+</div>
+<p class="lgb-note">Live modular wiring and spike-telemetry milestone ready to plug into our upcoming core upgrade—not a trained-benchmark or "beats AI" claim.</p>
+</div>
+</section>
+
 <section class="band" id="latest">
 <div class="wrap">
 <h2>Latest from X</h2>
@@ -255,6 +293,9 @@
 <p class="actions">Contact: <a href="mailto:donations@francissi.com">donations@francissi.com</a></p>
 </article>
 </div>
+<details class="fold">
+<summary>Where the money goes: Year-1 goal $204,700 for the full 4-GPU host, with an optional $68,100 1-GPU milestone.</summary>
+<div class="fold-body">
 <div class="funding-budget">
 <h3>Where the money goes (Year 1, full 4-GPU host)</h3>
 <dl class="budget">
@@ -271,6 +312,8 @@
 </dl>
 <p class="note">Optional first milestone: if funding reaches the 1-GPU build first ($68,100 for Year 1, including the same development, website, and buffer lines), that build can go ahead while the full 4-GPU host remains the goal.</p>
 </div>
+</div>
+</details>
 <div class="funding-terms">
 <h3>Please know</h3>
 <ul>

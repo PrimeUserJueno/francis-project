@@ -55,6 +55,23 @@
   #i-dont-know .actions { flex-direction: column; align-items: stretch; }
   #i-dont-know .actions .btn { text-align: center; }
 }
+
+/* #cross-modal-binding: same embed/lead/list/note/card look as #i-dont-know, without editing style.css */
+#cross-modal-binding .lgb-lead { max-width: 70ch; margin: 0 0 1rem; }
+#cross-modal-binding .lgb-acts { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+#cross-modal-binding .lgb-acts li + li { margin-top: 0.45rem; }
+#cross-modal-binding .lgb-note { margin-top: 1.15rem; color: var(--muted); max-width: 80ch; }
+#cross-modal-binding .video-embed { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; margin: 0 0 1.25rem; overflow: hidden; background: #0B101B; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+#cross-modal-binding .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#cross-modal-binding .lrf-copy { margin-top: 1.35rem; padding: 1.15rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+#cross-modal-binding .lrf-copy h3 { margin: 0 0 0.7rem; }
+#cross-modal-binding .lrf-copy h3 + p, #cross-modal-binding .lrf-copy p + p { margin-top: 0.75rem; }
+#cross-modal-binding .lrf-copy h3.lrf-break { margin-top: 1.25rem; }
+#cross-modal-binding .actions { margin-top: 1.15rem; }
+@media (max-width: 480px) {
+  #cross-modal-binding .actions { flex-direction: column; align-items: stretch; }
+  #cross-modal-binding .actions .btn { text-align: center; }
+}
 </style>
 </head>
 <body>
@@ -340,6 +357,33 @@
 <li><strong>Assist signal (<code>0.0</code> → <code>16.7</code> spikes/trial) &amp; Motor safety clamp (<code>3.0</code> → <code>28.9</code> spikes/trial):</strong> The Self-Monitoring assist pathway activates only on uncertain cues, driving the built-in safety clamp that holds <code>MOTOR OUTPUT</code> to <strong>0 spikes</strong> during the readout window.</li>
 </ul>
 <p class="lgb-note">Honest scope note: Controlled 2-choice sight-and-sound abstention test on a single fixed seed (<code>seed=42</code>). Trials 1–4 use a fixed trial-index-only exploration window that keeps the abstention gate open so the circuit can act and learn its first familiar pairs. All 40 trial outcomes are read strictly from real <code>MOTOR OUTPUT</code> spikes in the readout window (LEFT, RIGHT, or ABSTAIN when neither side fires)—zero cue-kind bypass. Not a general benchmark claim or a consciousness claim.</p>
+</div>
+</div>
+</section>
+
+
+<section class="band" id="cross-modal-binding">
+<div class="wrap">
+<h2>Cross-Modal Binding — Sight Triggers Sound</h2>
+<p class="lgb-lead">412-Unit Brain-Inspired PSI · Seeds 101–105 · Zero LLM</p>
+<div class="video-embed">
+<iframe src="https://www.youtube.com/embed/buqu9n3_bcg?autoplay=1&mute=1&loop=1&playlist=buqu9n3_bcg&playsinline=1&rel=0" title="Cross-Modal Binding — Sight Triggers Sound | The Francis Project" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>
+</div>
+<div class="actions">
+<a class="btn btn-fill" href="/cross-modal-binding/">Open Interactive Viewer</a>
+<a class="btn btn-line" href="https://youtu.be/buqu9n3_bcg" target="_blank" rel="noopener">Watch on YouTube</a>
+<a class="btn btn-line" href="https://rumble.com/v7kpe96-cross-modal-binding-sight-triggers-sound-in-a-412-unit-brain-inspired-circu.html" target="_blank" rel="noopener">Watch on Rumble</a>
+</div>
+<div class="lrf-copy">
+<h3>What you're watching</h3>
+<p>A 412-unit brain-inspired circuit (zero LLM) learns live that a specific visual cue and a specific sound belong together. Once paired, showing <strong>only the sight</strong> activates the sound-side pathway and triggers the right action—and playing <strong>only the sound</strong> does the reverse. Every pulse is real spike telemetry, not a pre-baked animation.</p>
+<h3 class="lrf-break">What the numbers mean</h3>
+<ul class="lgb-acts">
+<li><strong>100% paired training (late-10):</strong> After live pairing, the circuit gets every paired cue right.</li>
+<li><strong>100% sight-only &amp; 100% sound-only probes:</strong> Even when one sense is completely removed, the bound circuit bridges across senses and answers accurately every time.</li>
+<li><strong>52% unpaired / conflicting control (+48% binding contrast):</strong> When cues are deliberately scrambled or unpaired, performance drops to near-chance—proving the circuit actually learned the cross-modal link instead of guessing.</li>
+</ul>
+<p class="lgb-note">Honest scope: Controlled small-circuit sensory-binding test across seeds 101–105 demonstrating live cross-modal association in real spikes—not general benchmark or consciousness claims.</p>
 </div>
 </div>
 </section>

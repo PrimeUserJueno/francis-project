@@ -72,6 +72,23 @@
   #cross-modal-binding .actions { flex-direction: column; align-items: stretch; }
   #cross-modal-binding .actions .btn { text-align: center; }
 }
+
+/* #20-seed-proof-grid: same embed/lead/list/note/card look as #cross-modal-binding, without editing style.css */
+#20-seed-proof-grid .lgb-lead { max-width: 70ch; margin: 0 0 1rem; }
+#20-seed-proof-grid .lgb-acts { margin: 0.4rem 0 0; padding-left: 1.25rem; }
+#20-seed-proof-grid .lgb-acts li + li { margin-top: 0.45rem; }
+#20-seed-proof-grid .lgb-note { margin-top: 1.15rem; color: var(--muted); max-width: 80ch; }
+#20-seed-proof-grid .video-embed { position: relative; width: 100%; max-width: 100%; aspect-ratio: 16 / 9; margin: 0 0 1.25rem; overflow: hidden; background: #0B101B; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+#20-seed-proof-grid .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+#20-seed-proof-grid .lrf-copy { margin-top: 1.35rem; padding: 1.15rem 1.25rem; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+#20-seed-proof-grid .lrf-copy h3 { margin: 0 0 0.7rem; }
+#20-seed-proof-grid .lrf-copy h3 + p, #20-seed-proof-grid .lrf-copy p + p { margin-top: 0.75rem; }
+#20-seed-proof-grid .lrf-copy h3.lrf-break { margin-top: 1.25rem; }
+#20-seed-proof-grid .actions { margin-top: 1.15rem; }
+@media (max-width: 480px) {
+  #20-seed-proof-grid .actions { flex-direction: column; align-items: stretch; }
+  #20-seed-proof-grid .actions .btn { text-align: center; }
+}
 </style>
 </head>
 <body>
@@ -387,6 +404,33 @@
 </div>
 </div>
 </section>
+
+<section class="band" id="20-seed-proof-grid">
+<div class="wrap">
+<h2>20-Seed Proof Grid — Repeatability Across 20 Unseen Seeds</h2>
+<p class="lgb-lead">412-Unit Brain-Inspired PSI · Unseen Seeds 101–120 (Seed 42 Excluded) · 1,476,476 Real Spikes</p>
+<div class="video-embed">
+<iframe src="https://www.youtube.com/embed/9PIeI_ggccI?autoplay=1&mute=1&loop=1&playlist=9PIeI_ggccI&playsinline=1&rel=0" title="20-Seed Proof Grid — Repeatability Across 20 Unseen Seeds | The Francis Project" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="eager"></iframe>
+</div>
+<div class="actions">
+<a class="btn btn-fill" href="/20-seed-proof-grid/">Open Interactive 20-Seed Grid</a>
+<a class="btn btn-line" href="https://youtu.be/9PIeI_ggccI" target="_blank" rel="noopener">Watch on YouTube</a>
+<a class="btn btn-line" href="https://rumble.com/v7kpepw-not-a-lucky-seed-2020-unseen-seeds-pass-rule-flip-and-zero-hallucination-te.html" target="_blank" rel="noopener">Watch on Rumble</a>
+</div>
+<div class="lrf-copy">
+<h3>What you're watching</h3>
+<p>To prove our live adaptation and anti-hallucination results weren’t a lucky single seed, we ran 20 brand-new unseen random initializations (<code>seeds 101–120</code>, strictly excluding our earlier <code>seed=42</code>) through both tests—generating <code>1,476,476</code> real spikes with zero LLM at the core.</p>
+<h3 class="lrf-break">What the numbers mean</h3>
+<ul class="lgb-acts">
+<li><strong>20/20 Live Rule-Flip PASS (9–12 trials):</strong> Every single unseen seed adapted online to an unannounced rule flip and hit <code>100%</code> on its final 10 trials—with the slowest seed (<code>seed=102</code>, 12 trials) badged openly in amber rather than hidden.</li>
+<li><strong>20/20 Grounded Abstention PASS (0 hallucinations):</strong> Across all 20 unseen seeds, not one circuit guessed blindly on contradictory or novel cues.</li>
+<li><strong>1,476,476 real spikes:</strong> Every grid tile is backed by real circuit telemetry you can click and inspect.</li>
+</ul>
+<p class="lgb-note">Honest scope: Controlled small-circuit repeatability test on unseen seeds 101–120 demonstrating consistent behavior across initializations—not general benchmark or consciousness claims.</p>
+</div>
+</div>
+</section>
+
 
 <section class="band" id="latest">
 <div class="wrap">

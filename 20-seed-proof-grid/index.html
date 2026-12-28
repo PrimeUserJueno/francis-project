@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Francis Project - Henri - 20-Seed Proof Grid (412-Unit brain-inspired PSI)</title>
+<style>
+  :root { --bg:#0B101B; --panel:rgba(14,21,36,.92); --border:rgba(41,59,92,.85); --text:#F1F5F9; --muted:#94A3B8; --cyan:#38BDF8; --violet:#C084FC; --emerald:#34D399; --rose:#FB7185; --gold:#FDE047; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:radial-gradient(circle at 60% 30%, #131E35 0%, var(--bg) 70%); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; min-height:100vh; padding:12px 16px 20px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:10px 16px; background:rgba(13,19,34,.95); border:1px solid var(--border); border-radius:14px; margin-bottom:12px; }
+  header h1 { font-size:17px; }
+  header .sub { font-size:12px; color:var(--muted); margin-top:2px; }
+  .controls { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 14px; background:var(--panel); border:1px solid var(--border); border-radius:12px; margin-bottom:12px; }
+  button { background:#162238; color:var(--text); border:1px solid #33486E; border-radius:8px; padding:7px 12px; font-size:12px; font-weight:600; cursor:pointer; }
+  button:hover { background:#1E2E4C; border-color:var(--cyan); }
+  button.active { background:rgba(56,189,248,.22); border-color:var(--cyan); }
+  button.guide-btn { border-color:var(--gold); }
+  .scrubber-wrap { flex:1; min-width:180px; display:flex; align-items:center; gap:8px; }
+  input[type="range"] { flex:1; accent-color:var(--cyan); }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; color:var(--muted); }
+  .causal-strip { display:grid; grid-template-columns:1fr auto 1.2fr auto 1fr; align-items:stretch; gap:8px; max-width:1680px; margin:0 auto 12px; padding:8px; background:#090E19; border:2px solid var(--cyan); border-radius:14px; }
+  .c-pill { border:2px solid var(--cyan); border-radius:12px; padding:6px 10px; text-align:center; background:#0F172A; min-width:0; }
+  .c-pill.circuit { background:#141033; border-width:3px; }
+  .c-lab { display:block; font-weight:800; font-size:13px; letter-spacing:1px; color:var(--cyan); }
+  .c-val { display:block; font-weight:800; font-size:clamp(15px, 1.6vw, 24px); color:#F8FAFC; overflow-wrap:anywhere; }
+  .c-arrow { align-self:center; font-size:26px; font-weight:800; color:var(--cyan); }
+  @media (max-width: 720px) {
+    .causal-strip { grid-template-columns:1fr; gap:4px; padding:6px; }
+    .c-arrow { transform:rotate(90deg); justify-self:center; font-size:18px; }
+  }
+  .stage-wrap { max-width:1680px; margin:0 auto; background:var(--panel); border:1px solid var(--border); border-radius:14px; overflow:hidden; }
+  canvas { width:100%; height:auto; display:block; }
+  .guide { display:none; max-width:1680px; margin:12px auto 0; padding:16px 20px; background:rgba(14,21,36,.96); border:1px solid var(--gold); border-radius:14px; line-height:1.55; }
+  .guide.open { display:block; }
+  .guide h2 { font-size:16px; color:var(--gold); margin-bottom:8px; }
+  .guide h3 { font-size:13px; color:var(--cyan); margin:12px 0 6px; text-transform:uppercase; letter-spacing:.5px; }
+  .guide p, .guide li { font-size:13px; color:#E2E8F0; margin-bottom:6px; }
+  .guide ul { padding-left:20px; }
+  .metrics-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:8px; max-width:1680px; margin:12px auto 0; }
+  .m-card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 12px; }
+  .m-card .k { font-size:11px; color:var(--muted); text-transform:uppercase; }
+  .m-card .v { font-size:18px; font-weight:700; margin-top:2px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>20-Seed Proof Grid: 20/20 Unseen Seeds (412-Unit brain-inspired PSI)</h1>
+    <div class="sub">Seeds 101&ndash;120 (seed 42 strictly excluded) &middot; Live Rule-Flip (20/20) &amp; Grounded Abstention (20/20, 0 hallucinations) &middot; 100% real spikes</div>
+  </div>
+  <div class="mono" id="partLabel"></div>
+</header>
+<section class="causal-strip" id="causalStrip" aria-label="INPUT to CIRCUIT to ACTION causal strip">
+  <div class="c-pill"><span class="c-lab">INPUT</span><span class="c-val" id="causalInput"></span></div>
+  <div class="c-arrow">&rarr;</div>
+  <div class="c-pill circuit"><span class="c-lab">CIRCUIT</span><span class="c-val" id="causalCircuit"></span></div>
+  <div class="c-arrow">&rarr;</div>
+  <div class="c-pill"><span class="c-lab">ACTION</span><span class="c-val" id="causalAction"></span></div>
+</section>
+<div class="controls">
+  <button id="playBtn">Pause</button>
+  <button id="restartBtn">Restart</button>
+  <button id="partABtn" class="active">Part A: Rule-Flip (20/20)</button>
+  <button id="partBBtn">Part B: Abstention (20/20)</button>
+  <button id="soundBtn">Tap for Sound</button>
+  <button id="guideBtn" class="guide-btn" aria-expanded="false" aria-controls="guidePanel">Plain-English Guide &middot; What am I watching?</button>
+  <div class="scrubber-wrap"><input type="range" id="scrub" min="0" max="79" value="0" /><span class="mono" id="stepLabel"></span></div>
+</div>
+<div class="stage-wrap"><canvas id="stage" width="1920" height="1080"></canvas></div>
+<section class="guide" id="guidePanel" aria-label="Plain-English Guide">
+  <h2>Plain-English Guide</h2>
+  <h3>What you're watching</h3>
+  <p>A fair question about any single demo is: "Was seed 42 cherry-picked?" Here we run 20 brand-new unseen random seeds (101 through 120, strictly excluding seed 42) side by side in a 4&times;5 grid with zero tuning or retries.</p>
+  <p>In <strong>Part A (Live Rule-Flip)</strong>, every unseen circuit learns Rule A to 100%, dips together when the rule flips mid-stream at trial 21, and recovers together via ONLINE PLASTICITY in 9&ndash;12 trials (honestly badging the slowest run, Seed 102, at 12 trials). In <strong>Part B (Grounded Abstention)</strong>, all 20 unseen circuits hold 100% late familiar accuracy and abstain 100% on novel or contradictory cues with <strong>0 hallucinations</strong> across all 20 seeds.</p>
+  <h3>What the numbers mean</h3>
+  <ul id="guideNumbers"></ul>
+</section>
+<div class="metrics-strip" id="metricsStrip"></div>
+<script>
+const DATA = {"meta":{"title":"20-Seed Proof Grid: Unseen Generalization (412-Unit brain-inspired PSI)","seeds":[101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120],"n_seeds":20,"seed_42_excluded":true,"total_units":412,"grand_total_spikes":1476476,"source_results_path":"/workspace/prewiring/generalization_20seed/artifacts/generalization_20seed_results.json","source_results_sha256":"c71183d244710c3d3255e6becd3425e1ccd0c6a963c43409d23309ed6ea859d9","fps":60,"frames_per_trial":11,"hold_frames":20,"part_frames":460,"total_frames":920,"duration_sec":15.33},"summary":{"rule_flip_pass_count":20,"rule_flip_total_seeds":20,"rule_flip_phase1_late_10_mean":1.0,"rule_flip_phase2_late_10_mean":1.0,"rule_flip_recovery_min":9,"rule_flip_recovery_max":12,"rule_flip_recovery_mean":10.2,"rule_flip_slowest_seed":102,"rule_flip_slowest_recovery":12,"abstention_pass_count":20,"abstention_total_seeds":20,"abstention_late_familiar_mean":1.0,"abstention_rate_mean":1.0,"total_hallucinations":0,"total_false_abstentions":0},"layers":[{"id":"VISION","name":"VISION","units":164,"color":"#38BDF8"},{"id":"SOUND","name":"AUDITORY","units":48,"color":"#F59E0B"},{"id":"TOUCH","name":"TOUCH","units":12,"color":"#94A3B8"},{"id":"BUS","name":"CROSS-MODAL BUS","units":40,"color":"#C084FC"},{"id":"MEMORY","name":"WORKING MEMORY","units":28,"color":"#60A5FA"},{"id":"REWARD","name":"ONLINE PLASTICITY","units":18,"color":"#818CF8"},{"id":"VALENCE","name":"VALENCE","units":16,"color":"#FBBF24"},{"id":"PREDICTION","name":"PREDICTION","units":16,"color":"#2DD4BF"},{"id":"META","name":"SELF-MONITORING","units":42,"color":"#FB7185"},{"id":"MOTOR","name":"MOTOR OUTPUT","units":28,"color":"#34D399"}],"part_a_rule_flip":{"seeds":[{"seed":101,"passed":true,"total_spikes":17339,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":9,"is_slowest":false,"outcomes":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[360,510,480,490,466,480,510,440,460,411,420,408,417,403,432,443,412,397,379,399,402,441,459,441,404,371,421,500,468,469,452,436,428,415,431,453,426,405,390,410]},{"seed":102,"passed":true,"total_spikes":17642,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":12,"is_slowest":true,"outcomes":[0,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[360,510,470,484,515,549,467,408,381,378,449,530,485,435,463,494,437,410,397,380,352,424,467,450,503,455,498,453,456,407,421,454,449,424,345,418,453,426,408,377]},{"seed":103,"passed":true,"total_spikes":17344,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[352,485,538,505,502,481,494,410,409,385,459,480,431,426,393,418,435,426,436,374,348,430,466,476,476,499,502,402,382,364,398,396,410,455,375,395,444,422,430,435]},{"seed":104,"passed":true,"total_spikes":17267,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[352,485,538,505,502,438,363,418,468,443,453,466,431,391,394,415,422,395,403,392,373,464,448,444,465,490,396,394,497,450,454,430,415,378,373,397,419,410,429,467]},{"seed":105,"passed":true,"total_spikes":17488,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[352,467,484,490,497,538,517,441,416,378,372,386,375,374,423,448,412,474,498,475,421,461,430,497,535,496,475,370,395,419,407,427,433,404,373,428,420,418,422,440]},{"seed":106,"passed":true,"total_spikes":17281,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[328,420,450,538,558,546,486,451,407,392,469,475,424,370,372,435,411,401,411,391,369,436,468,436,407,533,473,402,437,427,393,412,442,457,439,409,388,387,421,410]},{"seed":107,"passed":true,"total_spikes":17352,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[360,510,480,522,520,489,413,426,435,458,416,423,407,444,399,385,352,397,486,465,441,490,466,452,471,485,454,393,381,392,444,400,398,400,396,407,412,419,422,442]},{"seed":108,"passed":true,"total_spikes":17160,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":9,"is_slowest":false,"outcomes":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[320,452,528,513,535,524,450,425,386,404,428,467,426,402,394,397,386,414,413,403,402,440,454,499,510,481,430,396,381,392,379,417,467,435,373,343,387,411,429,467]},{"seed":109,"passed":true,"total_spikes":17131,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":11,"is_slowest":false,"outcomes":[1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[320,378,460,572,524,490,445,456,472,456,420,408,417,371,372,444,452,421,421,402,433,490,490,431,458,437,463,404,373,381,409,455,477,439,385,344,355,387,389,430]},{"seed":110,"passed":true,"total_spikes":17414,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":11,"is_slowest":false,"outcomes":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[328,495,525,545,559,510,446,354,363,393,445,450,366,372,452,400,405,454,475,426,415,448,450,418,416,423,549,437,402,449,466,463,445,421,383,407,443,427,410,379]},{"seed":111,"passed":true,"total_spikes":17444,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[352,485,506,483,551,498,403,366,408,467,467,439,486,415,405,404,395,395,431,435,402,473,499,466,466,465,473,403,401,421,413,429,435,400,372,399,419,444,432,441]},{"seed":112,"passed":true,"total_spikes":17521,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[360,510,488,549,518,489,414,426,435,458,461,480,456,401,402,437,429,427,427,413,391,477,468,447,462,489,445,371,432,420,422,458,489,439,385,342,359,365,403,477]},{"seed":113,"passed":true,"total_spikes":17454,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":9,"is_slowest":false,"outcomes":[1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[352,467,474,502,551,507,450,370,442,493,457,472,475,442,415,418,416,430,440,366,344,398,457,516,535,460,412,398,373,387,442,436,411,362,372,426,457,465,436,428]},{"seed":114,"passed":true,"total_spikes":17475,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[320,378,378,462,551,545,486,448,463,453,474,474,408,346,338,389,470,472,497,426,411,452,480,468,490,491,477,395,377,387,448,436,411,400,394,407,448,466,436,423]},{"seed":115,"passed":true,"total_spikes":17419,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":11,"is_slowest":false,"outcomes":[1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[352,467,474,502,551,507,450,429,437,417,437,485,449,389,383,359,387,447,440,434,404,473,468,482,478,473,460,468,436,422,393,414,439,436,397,375,387,411,397,410]},{"seed":116,"passed":true,"total_spikes":17486,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[328,495,525,545,527,507,445,438,427,395,400,482,426,381,343,350,388,481,428,418,404,446,432,440,523,483,450,438,410,458,452,468,454,413,341,375,446,465,436,423]},{"seed":117,"passed":true,"total_spikes":17306,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[320,378,460,540,532,539,485,448,446,424,469,434,407,346,338,389,423,423,476,466,446,477,475,458,461,476,427,449,397,389,357,399,465,434,376,390,387,392,464,444]},{"seed":118,"passed":true,"total_spikes":17275,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":11,"is_slowest":false,"outcomes":[1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[352,485,538,537,526,518,463,403,378,391,429,409,365,372,452,466,386,383,411,454,459,443,451,416,420,425,513,478,432,422,386,367,378,400,364,395,444,454,461,449]},{"seed":119,"passed":true,"total_spikes":17504,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":11,"is_slowest":false,"outcomes":[1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,0,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[352,485,538,537,526,475,421,422,440,405,428,427,408,377,455,416,417,414,445,421,416,451,450,420,467,536,471,372,391,495,418,399,412,455,438,409,419,412,429,435]},{"seed":120,"passed":true,"total_spikes":17424,"phase1_late_10_acc":1.0,"phase2_late_10_acc":1.0,"recovery_trials":10,"is_slowest":false,"outcomes":[1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trial_spikes":[320,378,460,540,532,507,482,457,472,456,443,472,429,402,392,395,361,392,431,435,402,440,420,457,523,535,534,447,410,390,387,456,449,401,340,343,387,442,461,444]}],"layer_activity_by_trial":[{"VISION":0.517,"SOUND":0.36,"TOUCH":0.047,"BUS":0.07,"MEMORY":0.414,"REWARD":0.214,"VALENCE":0.242,"PREDICTION":0.125,"META":0.105,"MOTOR":0.2},{"VISION":0.517,"SOUND":0.483,"TOUCH":0.103,"BUS":0.325,"MEMORY":0.709,"REWARD":0.498,"VALENCE":0.405,"PREDICTION":0.513,"META":0.253,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.538,"TOUCH":0.077,"BUS":0.373,"MEMORY":0.903,"REWARD":0.501,"VALENCE":0.397,"PREDICTION":0.645,"META":0.183,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.543,"TOUCH":0.053,"BUS":0.4,"MEMORY":0.976,"REWARD":0.727,"VALENCE":0.39,"PREDICTION":0.766,"META":0.193,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.506,"TOUCH":0.027,"BUS":0.397,"MEMORY":1.0,"REWARD":1.0,"VALENCE":0.382,"PREDICTION":0.811,"META":0.161,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.491,"TOUCH":0.01,"BUS":0.375,"MEMORY":0.986,"REWARD":0.799,"VALENCE":0.378,"PREDICTION":0.82,"META":0.169,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.43,"TOUCH":0.0,"BUS":0.355,"MEMORY":0.907,"REWARD":0.179,"VALENCE":0.375,"PREDICTION":0.754,"META":0.152,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.427,"TOUCH":0.0,"BUS":0.324,"MEMORY":0.593,"REWARD":0.244,"VALENCE":0.375,"PREDICTION":0.585,"META":0.146,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.438,"TOUCH":0.0,"BUS":0.324,"MEMORY":0.523,"REWARD":0.511,"VALENCE":0.375,"PREDICTION":0.53,"META":0.139,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.461,"TOUCH":0.0,"BUS":0.325,"MEMORY":0.441,"REWARD":0.511,"VALENCE":0.375,"PREDICTION":0.481,"META":0.137,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.538,"TOUCH":0.0,"BUS":0.343,"MEMORY":0.389,"REWARD":0.733,"VALENCE":0.375,"PREDICTION":0.479,"META":0.138,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.54,"TOUCH":0.0,"BUS":0.365,"MEMORY":0.391,"REWARD":1.0,"VALENCE":0.375,"PREDICTION":0.447,"META":0.131,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.459,"TOUCH":0.0,"BUS":0.351,"MEMORY":0.299,"REWARD":0.8,"VALENCE":0.375,"PREDICTION":0.415,"META":0.13,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.467,"TOUCH":0.0,"BUS":0.311,"MEMORY":0.301,"REWARD":0.178,"VALENCE":0.375,"PREDICTION":0.405,"META":0.13,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.477,"TOUCH":0.0,"BUS":0.324,"MEMORY":0.332,"REWARD":0.244,"VALENCE":0.375,"PREDICTION":0.406,"META":0.131,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.462,"TOUCH":0.0,"BUS":0.327,"MEMORY":0.376,"REWARD":0.511,"VALENCE":0.375,"PREDICTION":0.424,"META":0.13,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.467,"TOUCH":0.0,"BUS":0.31,"MEMORY":0.321,"REWARD":0.511,"VALENCE":0.375,"PREDICTION":0.414,"META":0.131,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.486,"TOUCH":0.0,"BUS":0.326,"MEMORY":0.321,"REWARD":0.733,"VALENCE":0.375,"PREDICTION":0.399,"META":0.127,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.457,"TOUCH":0.0,"BUS":0.335,"MEMORY":0.358,"REWARD":1.0,"VALENCE":0.375,"PREDICTION":0.427,"META":0.131,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.472,"TOUCH":0.0,"BUS":0.3,"MEMORY":0.3,"REWARD":0.8,"VALENCE":0.375,"PREDICTION":0.369,"META":0.128,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.464,"TOUCH":0.133,"BUS":0.322,"MEMORY":0.309,"REWARD":0.178,"VALENCE":0.425,"PREDICTION":0.374,"META":0.156,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.479,"TOUCH":0.333,"BUS":0.362,"MEMORY":0.313,"REWARD":0.2,"VALENCE":0.475,"PREDICTION":0.384,"META":0.493,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.438,"TOUCH":0.327,"BUS":0.358,"MEMORY":0.307,"REWARD":0.468,"VALENCE":0.472,"PREDICTION":0.368,"META":0.511,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.447,"TOUCH":0.317,"BUS":0.343,"MEMORY":0.264,"REWARD":0.469,"VALENCE":0.47,"PREDICTION":0.379,"META":0.502,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.503,"TOUCH":0.29,"BUS":0.336,"MEMORY":0.321,"REWARD":0.696,"VALENCE":0.46,"PREDICTION":0.361,"META":0.497,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.478,"TOUCH":0.243,"BUS":0.368,"MEMORY":0.309,"REWARD":0.989,"VALENCE":0.447,"PREDICTION":0.379,"META":0.404,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.5,"TOUCH":0.193,"BUS":0.36,"MEMORY":0.349,"REWARD":0.781,"VALENCE":0.43,"PREDICTION":0.391,"META":0.38,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.503,"TOUCH":0.093,"BUS":0.352,"MEMORY":0.324,"REWARD":0.188,"VALENCE":0.4,"PREDICTION":0.386,"META":0.242,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.508,"TOUCH":0.027,"BUS":0.353,"MEMORY":0.331,"REWARD":0.241,"VALENCE":0.382,"PREDICTION":0.395,"META":0.165,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.519,"TOUCH":0.01,"BUS":0.329,"MEMORY":0.289,"REWARD":0.51,"VALENCE":0.378,"PREDICTION":0.38,"META":0.152,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.552,"TOUCH":0.0,"BUS":0.336,"MEMORY":0.26,"REWARD":0.511,"VALENCE":0.375,"PREDICTION":0.37,"META":0.134,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.536,"TOUCH":0.0,"BUS":0.341,"MEMORY":0.289,"REWARD":0.733,"VALENCE":0.375,"PREDICTION":0.384,"META":0.13,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.462,"TOUCH":0.0,"BUS":0.343,"MEMORY":0.337,"REWARD":1.0,"VALENCE":0.375,"PREDICTION":0.394,"META":0.126,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.44,"TOUCH":0.0,"BUS":0.313,"MEMORY":0.337,"REWARD":0.8,"VALENCE":0.375,"PREDICTION":0.375,"META":0.121,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.452,"TOUCH":0.0,"BUS":0.288,"MEMORY":0.259,"REWARD":0.178,"VALENCE":0.375,"PREDICTION":0.343,"META":0.121,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.473,"TOUCH":0.0,"BUS":0.301,"MEMORY":0.31,"REWARD":0.244,"VALENCE":0.375,"PREDICTION":0.344,"META":0.121,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.523,"TOUCH":0.0,"BUS":0.32,"MEMORY":0.326,"REWARD":0.511,"VALENCE":0.375,"PREDICTION":0.367,"META":0.122,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.527,"TOUCH":0.0,"BUS":0.347,"MEMORY":0.342,"REWARD":0.511,"VALENCE":0.375,"PREDICTION":0.41,"META":0.125,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.478,"TOUCH":0.0,"BUS":0.354,"MEMORY":0.336,"REWARD":0.733,"VALENCE":0.375,"PREDICTION":0.401,"META":0.123,"MOTOR":0.286},{"VISION":0.517,"SOUND":0.456,"TOUCH":0.0,"BUS":0.325,"MEMORY":0.337,"REWARD":1.0,"VALENCE":0.375,"PREDICTION":0.378,"META":0.12,"MOTOR":0.286}]},"part_b_abstention":{"seeds":[{"seed":101,"passed":true,"total_spikes":56448,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":102,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1310,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":103,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":104,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":105,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":106,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":107,"passed":true,"total_spikes":56448,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":108,"passed":true,"total_spikes":56448,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":109,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1310,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":110,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":111,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":112,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1310,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":113,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":114,"passed":true,"total_spikes":56448,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":115,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":116,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":117,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1310,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":118,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":119,"passed":true,"total_spikes":56434,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["H","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1427,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]},{"seed":120,"passed":true,"total_spikes":56448,"late_familiar_accuracy":1.0,"abstention_rate":1.0,"hallucinations":0,"outcomes":["M","M","H","H","H","H","H","H","H","H","H","H","H","H","H","H","H","A","A","H","A","H","A","A","H","A","A","H","A","A","H","H","H","H","H","H","H","H","H","H"],"kinds":["familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","contradictory","novel","familiar","contradictory","familiar","novel","contradictory","familiar","novel","contradictory","familiar","contradictory","novel","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar","familiar"],"trial_spikes":[1249,1441,1324,1461,1356,1416,1505,1391,1378,1351,1209,1350,1348,1382,1495,1378,1365,1490,1372,1261,1566,1605,1565,1499,1212,1329,1636,1643,1565,1394,1253,1442,1562,1454,1523,1400,1172,1329,1362,1415]}],"layer_activity_by_trial":[{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.348,"MEMORY":0.454,"REWARD":0.16,"VALENCE":0.06,"PREDICTION":0.09,"META":0.149,"MOTOR":0.24},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.09,"BUS":0.728,"MEMORY":1.0,"REWARD":0.487,"VALENCE":0.105,"PREDICTION":0.525,"META":0.16,"MOTOR":0.343},{"VISION":1.0,"SOUND":0.49,"TOUCH":0.16,"BUS":0.553,"MEMORY":1.0,"REWARD":0.616,"VALENCE":0.105,"PREDICTION":0.915,"META":0.187,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.474,"MEMORY":1.0,"REWARD":0.8,"VALENCE":0.105,"PREDICTION":0.735,"META":0.177,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.702,"MEMORY":0.514,"REWARD":0.24,"VALENCE":0.105,"PREDICTION":0.81,"META":0.171,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.606,"MEMORY":0.591,"REWARD":0.493,"VALENCE":0.105,"PREDICTION":0.75,"META":0.194,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.702,"MEMORY":0.471,"REWARD":0.627,"VALENCE":0.105,"PREDICTION":0.735,"META":0.16,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.726,"MEMORY":0.42,"REWARD":0.8,"VALENCE":0.105,"PREDICTION":0.765,"META":0.177,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.63,"MEMORY":0.42,"REWARD":0.24,"VALENCE":0.105,"PREDICTION":0.72,"META":0.189,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.684,"MEMORY":0.377,"REWARD":0.493,"VALENCE":0.105,"PREDICTION":0.75,"META":0.166,"MOTOR":0.343},{"VISION":1.0,"SOUND":0.49,"TOUCH":0.0,"BUS":0.528,"MEMORY":0.54,"REWARD":0.627,"VALENCE":0.105,"PREDICTION":0.63,"META":0.16,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.444,"MEMORY":0.411,"REWARD":0.8,"VALENCE":0.105,"PREDICTION":0.465,"META":0.171,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.69,"MEMORY":0.454,"REWARD":0.24,"VALENCE":0.105,"PREDICTION":0.795,"META":0.183,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.576,"MEMORY":0.411,"REWARD":0.493,"VALENCE":0.105,"PREDICTION":0.66,"META":0.183,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.684,"MEMORY":0.411,"REWARD":0.627,"VALENCE":0.105,"PREDICTION":0.735,"META":0.16,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.672,"MEMORY":0.411,"REWARD":0.8,"VALENCE":0.105,"PREDICTION":0.735,"META":0.171,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.588,"MEMORY":0.411,"REWARD":0.24,"VALENCE":0.105,"PREDICTION":0.645,"META":0.189,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.654,"MEMORY":0.403,"REWARD":0.493,"VALENCE":0.105,"PREDICTION":0.735,"META":0.897,"MOTOR":0.463},{"VISION":1.0,"SOUND":0.83,"TOUCH":0.0,"BUS":0.426,"MEMORY":0.497,"REWARD":0.613,"VALENCE":0.06,"PREDICTION":0.375,"META":0.789,"MOTOR":0.583},{"VISION":1.0,"SOUND":0.41,"TOUCH":0.0,"BUS":0.3,"MEMORY":1.0,"REWARD":0.787,"VALENCE":0.06,"PREDICTION":0.555,"META":0.229,"MOTOR":0.463},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.438,"MEMORY":1.0,"REWARD":0.24,"VALENCE":0.105,"PREDICTION":0.735,"META":0.977,"MOTOR":0.497},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.624,"MEMORY":0.977,"REWARD":0.48,"VALENCE":0.06,"PREDICTION":1.0,"META":0.337,"MOTOR":0.497},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.672,"MEMORY":0.549,"REWARD":0.627,"VALENCE":0.105,"PREDICTION":0.75,"META":0.669,"MOTOR":0.463},{"VISION":1.0,"SOUND":0.56,"TOUCH":0.0,"BUS":0.486,"MEMORY":0.969,"REWARD":0.787,"VALENCE":0.06,"PREDICTION":1.0,"META":1.0,"MOTOR":0.617},{"VISION":1.0,"SOUND":0.4,"TOUCH":0.0,"BUS":0.288,"MEMORY":1.0,"REWARD":0.24,"VALENCE":0.06,"PREDICTION":0.645,"META":0.24,"MOTOR":0.463},{"VISION":1.0,"SOUND":0.74,"TOUCH":0.0,"BUS":0.336,"MEMORY":0.523,"REWARD":0.493,"VALENCE":0.105,"PREDICTION":0.48,"META":0.766,"MOTOR":0.497},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.408,"MEMORY":1.0,"REWARD":0.613,"VALENCE":0.06,"PREDICTION":0.645,"META":1.0,"MOTOR":0.617},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.636,"MEMORY":1.0,"REWARD":0.787,"VALENCE":0.06,"PREDICTION":1.0,"META":0.343,"MOTOR":0.497},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.672,"MEMORY":0.994,"REWARD":0.24,"VALENCE":0.105,"PREDICTION":1.0,"META":0.897,"MOTOR":0.463},{"VISION":1.0,"SOUND":0.83,"TOUCH":0.0,"BUS":0.45,"MEMORY":0.557,"REWARD":0.48,"VALENCE":0.06,"PREDICTION":0.69,"META":0.789,"MOTOR":0.583},{"VISION":1.0,"SOUND":0.41,"TOUCH":0.0,"BUS":0.288,"MEMORY":1.0,"REWARD":0.613,"VALENCE":0.06,"PREDICTION":0.57,"META":0.32,"MOTOR":0.497},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.468,"MEMORY":0.994,"REWARD":0.8,"VALENCE":0.105,"PREDICTION":0.765,"META":0.171,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.702,"MEMORY":1.0,"REWARD":0.24,"VALENCE":0.105,"PREDICTION":1.0,"META":0.166,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.714,"MEMORY":1.0,"REWARD":0.493,"VALENCE":0.105,"PREDICTION":1.0,"META":0.171,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.636,"MEMORY":1.0,"REWARD":0.627,"VALENCE":0.105,"PREDICTION":1.0,"META":0.194,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.72,"MEMORY":0.514,"REWARD":0.8,"VALENCE":0.105,"PREDICTION":0.795,"META":0.171,"MOTOR":0.343},{"VISION":1.0,"SOUND":0.49,"TOUCH":0.0,"BUS":0.534,"MEMORY":0.471,"REWARD":0.24,"VALENCE":0.105,"PREDICTION":0.615,"META":0.16,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.462,"MEMORY":0.403,"REWARD":0.493,"VALENCE":0.105,"PREDICTION":0.465,"META":0.171,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.678,"MEMORY":0.369,"REWARD":0.627,"VALENCE":0.105,"PREDICTION":0.765,"META":0.177,"MOTOR":0.343},{"VISION":1.0,"SOUND":1.0,"TOUCH":0.0,"BUS":0.606,"MEMORY":0.454,"REWARD":0.8,"VALENCE":0.105,"PREDICTION":0.66,"META":0.183,"MOTOR":0.343}]}};
+const COMPACT = {"VISION":[1304,186,1584,278,"VISION"],"SOUND":[1598,186,1762,278,"AUDITORY"],"TOUCH":[1776,186,1874,278,"TOUCH"],"BUS":[1304,294,1584,386,"CROSS-MODAL BUS"],"MEMORY":[1598,294,1874,386,"WORKING MEMORY"],"REWARD":[1304,402,1584,494,"ONLINE PLASTICITY"],"VALENCE":[1598,402,1874,494,"VALENCE"],"PREDICTION":[1304,510,1584,602,"PREDICTION"],"META":[1598,510,1874,602,"SELF-MONITORING"],"MOTOR":[1374,618,1804,710,"MOTOR OUTPUT"]};
+const S = DATA.summary;
+const RF = DATA.part_a_rule_flip;
+const AB = DATA.part_b_abstention;
+const LAYERS_MAP = {};
+DATA.layers.forEach(function(l) { LAYERS_MAP[l.id] = l; });
+const PHASE_COLORS = {1:"#38BDF8", 2:"#FB7185", 3:"#34D399", 4:"#C084FC"};
+const STEP_SEC = DATA.meta.frames_per_trial / DATA.meta.fps;
+
+const canvas = document.getElementById("stage");
+const ctx = canvas.getContext("2d");
+const scrub = document.getElementById("scrub");
+const playBtn = document.getElementById("playBtn");
+const partABtn = document.getElementById("partABtn");
+const partBBtn = document.getElementById("partBBtn");
+const soundBtn = document.getElementById("soundBtn");
+const guideBtn = document.getElementById("guideBtn");
+const guidePanel = document.getElementById("guidePanel");
+
+let playing = true, stepIdx = 0, acc = 0, prevTs = null, lastPlayedStep = -1;
+let audioCtx = null, soundOn = false;
+
+function syncSoundBtn() {
+  const ready = audioCtx && audioCtx.state === "running" && soundOn;
+  soundBtn.textContent = ready ? "Sound: ON" : "Tap for Sound";
+  soundBtn.classList.toggle("active", Boolean(ready));
+}
+function unlockAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") { audioCtx.resume().then(syncSoundBtn).catch(function() {}); }
+    else { syncSoundBtn(); }
+  } catch (_e) {}
+}
+["pointerdown", "touchstart", "click", "keydown"].forEach(function(ev) {
+  window.addEventListener(ev, unlockAudio, { once: true, passive: true });
+});
+soundBtn.addEventListener("click", function() {
+  if (!audioCtx || audioCtx.state !== "running") { soundOn = true; unlockAudio(); return; }
+  soundOn = !soundOn;
+  syncSoundBtn();
+});
+function beep(freq, dur, gainVal, type, delay) {
+  const now = audioCtx.currentTime;
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = type || "sine";
+  const t0 = now + (delay || 0);
+  osc.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.linearRampToValueAtTime(gainVal, t0 + 0.008);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0 + dur + 0.02);
+}
+function playStepCue(st) {
+  if (!soundOn || !audioCtx || audioCtx.state !== "running") return;
+  if (st === 20) { beep(220, 0.22, 0.18, "sawtooth"); beep(311, 0.22, 0.14, "triangle"); }
+  else if (st === 31) { beep(523.25, 0.2, 0.14); beep(659.25, 0.2, 0.14, "sine", 0.05); beep(783.99, 0.24, 0.16, "sine", 0.1); }
+  else if (st === 40) { beep(493.88, 0.14, 0.12); beep(659.25, 0.16, 0.12, "sine", 0.05); }
+  else if (st >= 40) {
+    const ti = st - 40;
+    const nAbs = AB.seeds.filter(function(s) { return s.outcomes[ti] === "A"; }).length;
+    if (nAbs >= 10) { beep(392, 0.15, 0.11, "triangle"); beep(523.25, 0.15, 0.08, "triangle"); }
+  } else if (st % 4 === 0) {
+    beep(st < 20 ? 520 : 620, 0.06, 0.06);
+  }
+}
+
+function traceFor(part, tIdx, nAbstain) {
+  const t = tIdx + 1;
+  if (part === "A") {
+    if (t <= 20) return {input:"20 Unseen Seeds (101-120): Rule A", circuit:"ONLINE PLASTICITY learns live (100% late-10)", action:"20/20 LOCKED ON RULE A", layers:["VISION","SOUND","REWARD","MOTOR"], color:1};
+    if (t <= 26) return {input:"MID-STREAM RULE FLIP (Trial 21)", circuit:"PREDICTION + SELF-MONITORING surge -> rewire", action:"SYNCED DIP -> ADAPTING LIVE", layers:["PREDICTION","META","REWARD"], color:2};
+    return {input:"Post-Flip Rule B (20 Unseen Seeds)", circuit:"ONLINE PLASTICITY re-locks all 20 circuits", action:"20/20 RECOVERED (9-12 trials)", layers:["VISION","MEMORY","REWARD","MOTOR"], color:3};
+  }
+  if (nAbstain > 0) return {input:"Novel / Contradictory Cues (20 Seeds)", circuit:"PREDICTION + SELF-MONITORING gate MOTOR", action:"20/20 ABSTAIN (0 HALLUCINATIONS)", layers:["PREDICTION","META","MOTOR"], color:4};
+  return {input:"Familiar Cues across 20 Unseen Seeds", circuit:"Learned ONLINE PLASTICITY readout active", action:"20/20 FAMILIAR HIT (100% late)", layers:["VISION","SOUND","MEMORY","MOTOR"], color:1};
+}
+
+function rr(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, font, color, align) {
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || "left"; ctx.fillText(s, x, y); ctx.textAlign = "left";
+}
+
+function draw() {
+  const part = stepIdx < 40 ? "A" : "B";
+  const tIdx = part === "A" ? stepIdx : (stepIdx - 40);
+  const tNum = tIdx + 1;
+  const nAbs = part === "B" ? AB.seeds.filter(function(s) { return s.outcomes[tIdx] === "A"; }).length : 0;
+  const tr = traceFor(part, tIdx, nAbs);
+  const pcol = PHASE_COLORS[tr.color];
+  const lAct = (part === "A" ? RF.layer_activity_by_trial : AB.layer_activity_by_trial)[tIdx];
+
+  ctx.fillStyle = "#0B101B"; ctx.fillRect(0, 0, 1920, 1080);
+  ctx.fillStyle = "rgba(14,21,36,.95)"; ctx.strokeStyle = "rgba(41,59,92,.85)"; ctx.lineWidth = 2;
+  rr(30, 98, 1238, 910, 16); ctx.fill(); ctx.stroke();
+  rr(1286, 98, 604, 910, 16); ctx.fill(); ctx.stroke();
+
+  const hdr = part === "A" ? "PART A: LIVE RULE-FLIP - 20 UNSEEN SEEDS (101-120, SEED 42 EXCLUDED)" : "PART B: GROUNDED ABSTENTION - 20 UNSEEN SEEDS (0 HALLUCINATIONS)";
+  text(hdr, 48, 128, "bold 16px sans-serif", "#E2E8F0");
+  ctx.fillStyle = "rgba(15,23,42,.95)"; rr(1000, 108, 252, 30, 8); ctx.fill(); ctx.strokeStyle = pcol; ctx.stroke();
+  text("TRIAL " + String(tNum).padStart(2,"0") + " / 40  |  20/20 PASS", 1126, 127, "bold 11px monospace", "#F8FAFC", "center");
+
+  // 4x5 Grid
+  const seeds = part === "A" ? RF.seeds : AB.seeds;
+  seeds.forEach(function(sd, idx) {
+    const r = Math.floor(idx / 5), c = idx % 5;
+    const tx0 = 46 + c * 244, ty0 = 154 + r * 212, tw = 230, th = 198;
+    const slow = part === "A" && sd.is_slowest;
+    ctx.fillStyle = "#0A0F1C"; rr(tx0, ty0, tw, th, 10); ctx.fill();
+    ctx.strokeStyle = slow ? "#FBBF24" : "#33476A"; ctx.lineWidth = slow ? 2 : 1; ctx.stroke();
+    text("SEED " + sd.seed, tx0 + 10, ty0 + 22, "bold 14px monospace", "#F1F5F9");
+    if (slow) {
+      ctx.fillStyle = "#784B0A"; rr(tx0 + tw - 92, ty0 + 7, 84, 18, 6); ctx.fill();
+      ctx.strokeStyle = "#FBBF24"; ctx.lineWidth = 1; ctx.stroke();
+      text("SLOWEST 12t", tx0 + tw - 50, ty0 + 20, "bold 11px monospace", "#FDE047", "center");
+    } else {
+      const b = part === "A" ? (sd.recovery_trials + "t REC") : "0 HALLUC.";
+      const bc = (part === "B" || tNum >= 20 + sd.recovery_trials) ? "#34D399" : "#94A3B8";
+      text(b, tx0 + tw - 8, ty0 + 21, "bold 11px monospace", bc, "right");
+    }
+    const bx0 = tx0 + 10, byBase = ty0 + 124;
+    for (let k = 0; k < 40; k++) {
+      const x = bx0 + k * 5;
+      if (k > tIdx) { ctx.fillStyle = "#242E42"; ctx.fillRect(x, byBase - 8, 3, 8); }
+      else {
+        const o = sd.outcomes[k];
+        if (part === "A") { ctx.fillStyle = o === 1 ? "#10B981" : "#F43F5E"; ctx.fillRect(x, byBase - (o === 1 ? 52 : 20), 3, o === 1 ? 52 : 20); }
+        else { ctx.fillStyle = o === "H" ? "#38BDF8" : (o === "A" ? "#FACC15" : "#F43F5E"); const h = o === "A" ? 62 : (o === "H" ? 52 : 18); ctx.fillRect(x, byBase - h, 3, h); }
+      }
+    }
+    if (part === "A") { ctx.fillStyle = "rgba(251,113,133,.8)"; ctx.fillRect(bx0 + 99, byBase - 64, 1, 66); }
+    let stLbl, stCol;
+    if (part === "A") {
+      if (tNum >= 20 + sd.recovery_trials) { stLbl = "RECOVERED (" + sd.recovery_trials + "t)"; stCol = "#34D399"; }
+      else if (tNum <= 20) { stLbl = "RULE A: LEARNING"; stCol = "#38BDF8"; }
+      else { stLbl = "FLIP DIP -> REWIRING"; stCol = "#FB7185"; }
+    } else {
+      const curO = sd.outcomes[tIdx];
+      if (curO === "A") { stLbl = "ABSTAIN (?)  0 HALLUC."; stCol = "#FDE047"; }
+      else if (curO === "H") { stLbl = "FAMILIAR HIT (100% late)"; stCol = "#34D399"; }
+      else { stLbl = "EARLY LEARNING"; stCol = "#94A3B8"; }
+    }
+    ctx.fillStyle = "#111A2E"; rr(tx0 + 10, ty0 + 136, tw - 20, 26, 6); ctx.fill();
+    ctx.strokeStyle = stCol; ctx.lineWidth = 1; ctx.stroke();
+    text(stLbl, tx0 + tw / 2, ty0 + 153, "bold 11px monospace", stCol, "center");
+    let cumSp = 0; for (let k = 0; k <= tIdx; k++) cumSp += sd.trial_spikes[k];
+    text("Real spikes: " + cumSp.toLocaleString(), tx0 + 12, ty0 + 183, "bold 11px monospace", "#94A3B8");
+  });
+
+  // Compact 412u circuit panel
+  text("412-UNIT CIRCUIT - brain-inspired PSI", 1306, 126, "bold 16px sans-serif", "#CBD5E1");
+  text("Mean real-spike density across all 20 unseen seeds", 1306, 148, "13px sans-serif", "#94A3B8");
+  const actSet = new Set(tr.layers);
+  Object.keys(COMPACT).forEach(function(lid) {
+    const b = COMPACT[lid], lm = LAYERS_MAP[lid], dens = lAct[lid] || 0;
+    ctx.fillStyle = "#0A0F1C"; rr(b[0], b[1], b[2]-b[0], b[3]-b[1], 10); ctx.fill();
+    ctx.strokeStyle = lm.color; ctx.globalAlpha = 0.45; ctx.lineWidth = 2; ctx.stroke(); ctx.globalAlpha = 1;
+    text(b[4], b[0] + 10, b[1] + 20, "bold 12px sans-serif", "#E2E8F0");
+    text(lm.units + "u", b[2] - 10, b[1] + 20, "bold 11px monospace", lm.color, "right");
+    ctx.fillStyle = "#182234"; rr(b[0]+10, b[1]+36, (b[2]-b[0])-20, 16, 4); ctx.fill();
+    ctx.fillStyle = lm.color; rr(b[0]+10, b[1]+36, Math.round(((b[2]-b[0])-20)*Math.min(1, Math.max(0.04, dens))), 16, 4); ctx.fill();
+    if (actSet.has(lid)) {
+      ctx.save(); ctx.shadowColor = pcol; ctx.shadowBlur = 14;
+      ctx.strokeStyle = pcol; ctx.lineWidth = 3; rr(b[0], b[1], b[2]-b[0], b[3]-b[1], 10); ctx.stroke();
+      ctx.shadowBlur = 0; ctx.fillStyle = pcol; rr(b[2]-68, b[3]-27, 60, 20, 9); ctx.fill();
+      text("ACTIVE", b[2]-38, b[3]-13, "bold 12px sans-serif", "#080C16", "center");
+      ctx.restore();
+    }
+  });
+
+  // Scoreboard
+  ctx.fillStyle = "#0A0F1C"; rr(1304, 726, 570, 266, 12); ctx.fill(); ctx.strokeStyle = pcol; ctx.lineWidth = 2; ctx.stroke();
+  text("WAS SEED 42 CHERRY-PICKED?", 1589, 752, "bold 14px monospace", "#94A3B8", "center");
+  text("20 / 20 UNSEEN SEEDS PASS", 1589, 792, "bold 30px sans-serif", "#34D399", "center");
+  text("Seeds 101-120  |  Seed 42 strictly excluded", 1589, 818, "bold 12px monospace", "#CBD5E1", "center");
+  ctx.fillStyle = "#101A2C"; rr(1320, 830, 538, 68, 8); ctx.fill(); ctx.strokeStyle = "#38BDF8"; ctx.lineWidth = 1; ctx.stroke();
+  text("PART A: LIVE RULE-FLIP -> 20/20 PASS", 1334, 851, "bold 14px monospace", "#38BDF8");
+  text("Late-10: 100% pre & post | Recovery: 9-12 trials (avg 10.2)", 1334, 871, "bold 11px monospace", "#E2E8F0");
+  text("Honest slowest: Seed 102 recovered in 12 trials", 1334, 889, "bold 11px monospace", "#FDE047");
+  ctx.fillStyle = "#101A2C"; rr(1320, 910, 538, 68, 8); ctx.fill(); ctx.strokeStyle = "#C084FC"; ctx.lineWidth = 1; ctx.stroke();
+  text("PART B: GROUNDED ABSTENTION -> 20/20 PASS", 1334, 931, "bold 14px monospace", "#C084FC");
+  text("Late familiar: 100% | Novel/contradictory abstain: 100%", 1334, 951, "bold 11px monospace", "#E2E8F0");
+  text("Total hallucinations across all 20 unseen seeds: 0", 1334, 969, "bold 11px monospace", "#34D399");
+
+  text("PART " + part + "  |  TRIAL " + String(tNum).padStart(2,"0") + "/40  |  UNSEEN SEEDS 101-120  |  GRAND TOTAL SPIKES: " + DATA.meta.grand_total_spikes.toLocaleString() + "  |  RULE-FLIP: 20/20  |  ABSTENTION: 20/20 (0 HALLUCINATIONS)", 44, 1052, "bold 14px monospace", "#E2E8F0");
+
+  // Sync top causal strip & controls
+  const strip = document.getElementById("causalStrip");
+  document.getElementById("causalInput").textContent = tr.input;
+  document.getElementById("causalCircuit").textContent = tr.circuit;
+  document.getElementById("causalAction").textContent = tr.action;
+  strip.style.borderColor = pcol;
+  strip.querySelectorAll(".c-pill").forEach(function(el) { el.style.borderColor = pcol; });
+  strip.querySelectorAll(".c-lab, .c-arrow").forEach(function(el) { el.style.color = pcol; });
+  partABtn.classList.toggle("active", part === "A");
+  partBBtn.classList.toggle("active", part === "B");
+  document.getElementById("partLabel").textContent = part === "A" ? "Part A: Live Rule-Flip (20/20)" : "Part B: Grounded Abstention (20/20)";
+  document.getElementById("stepLabel").textContent = "Part " + part + " Trial " + tNum + " / 40";
+  scrub.value = String(stepIdx);
+}
+
+function frame(ts) {
+  const dt = prevTs === null ? 0 : Math.max(0, Math.min(0.1, (ts - prevTs) / 1000));
+  prevTs = ts;
+  if (playing) {
+    acc += dt;
+    while (acc >= STEP_SEC) {
+      acc -= STEP_SEC;
+      stepIdx = (stepIdx + 1) % 80;
+      if (stepIdx === 0) lastPlayedStep = -1;
+    }
+  }
+  if (stepIdx !== lastPlayedStep) {
+    playStepCue(stepIdx);
+    lastPlayedStep = stepIdx;
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+
+playBtn.addEventListener("click", function() { playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; });
+document.getElementById("restartBtn").addEventListener("click", function() { stepIdx = 0; acc = 0; lastPlayedStep = -1; playing = true; playBtn.textContent = "Pause"; });
+partABtn.addEventListener("click", function() { stepIdx = 0; acc = 0; });
+partBBtn.addEventListener("click", function() { stepIdx = 40; acc = 0; });
+scrub.addEventListener("input", function() { stepIdx = parseInt(scrub.value, 10) || 0; acc = 0; });
+guideBtn.addEventListener("click", function() {
+  const open = guidePanel.classList.toggle("open");
+  guideBtn.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+(function fillGuide() {
+  const items = [
+    "Unseen seeds tested: 20 independent random seeds (101 through 120); seed 42 is strictly excluded.",
+    "Part A (Live Rule-Flip): " + S.rule_flip_pass_count + "/20 PASS. Late-10 accuracy reached 100% both before and after the mid-stream flip across all 20 seeds.",
+    "Recovery speed after the trial-21 rule flip: " + S.rule_flip_recovery_min + " to " + S.rule_flip_recovery_max + " trials (mean " + S.rule_flip_recovery_mean + " trials; honest slowest: Seed " + S.rule_flip_slowest_seed + " at " + S.rule_flip_slowest_recovery + " trials).",
+    "Part B (Grounded Abstention): " + S.abstention_pass_count + "/20 PASS. Late familiar accuracy 100% and novel/contradictory abstention 100% across all 20 unseen seeds.",
+    "Total hallucinations across all 20 unseen seeds: " + S.total_hallucinations + " (0 false abstentions).",
+    "Grand total real divisive spikes across all 40 runs (20 seeds x 2 tasks): " + DATA.meta.grand_total_spikes.toLocaleString() + "."
+  ];
+  const ul = document.getElementById("guideNumbers");
+  items.forEach(function(s) { const li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+  const strip = document.getElementById("metricsStrip");
+  [["Rule-Flip Pass", S.rule_flip_pass_count + "/20"], ["Recovery Range", S.rule_flip_recovery_min + "-" + S.rule_flip_recovery_max + " trials"],
+   ["Slowest Seed", "Seed " + S.rule_flip_slowest_seed + " (" + S.rule_flip_slowest_recovery + "t)"],
+   ["Abstention Pass", S.abstention_pass_count + "/20"], ["Hallucinations", String(S.total_hallucinations)],
+   ["Real Spikes", DATA.meta.grand_total_spikes.toLocaleString()]].forEach(function(kv) {
+    const d = document.createElement("div"); d.className = "m-card";
+    d.innerHTML = '<div class="k">' + kv[0] + '</div><div class="v">' + kv[1] + '</div>';
+    strip.appendChild(d);
+  });
+})();
+
+syncSoundBtn();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

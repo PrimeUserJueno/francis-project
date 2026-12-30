@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000316">
+  <meta name="description" content="Recipes to read or download.">
+  <title>Recipes</title>
+  <style>
+    :root {
+      --bg: #000316;
+      --card: #050D24;
+      --inner: #080F2B;
+      --text: #E8F1FA;
+      --muted: #B4C4D6;
+      --cyan: #47D7F0;
+      --amber: #E0BC77;
+      --line: rgba(71, 215, 240, 0.38);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #081638 0, var(--bg) 36rem);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    h1, h2, h3, .btn {
+      font-family: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: var(--cyan); text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+    ::selection { background: var(--cyan); color: var(--bg); }
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    header { padding: 4rem 0 2rem; }
+    .eyebrow {
+      color: var(--amber);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      margin-bottom: .75rem;
+    }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -.03em; }
+    .subtitle { margin-top: .85rem; color: var(--muted); font-size: 1.15rem; }
+    .recipe-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      list-style: none;
+      padding: 0;
+      margin: 1.75rem 0 0;
+    }
+    .recipe-index a {
+      display: block;
+      padding: .45rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: var(--card);
+      font-size: .95rem;
+      text-decoration: none;
+    }
+    .recipe-index a:hover { border-color: var(--cyan); background: var(--inner); }
+    .recipes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .recipe {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-top: 2px solid var(--cyan);
+      border-radius: 2px;
+      padding: 2rem;
+      scroll-margin-top: 1rem;
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    .recipe-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+    h2 {
+      font-size: clamp(1.55rem, 3vw, 2.15rem);
+      letter-spacing: -.02em;
+      flex: 1 1 26rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      min-height: 44px;
+      padding: .65rem 1rem;
+      border: 1px solid var(--cyan);
+      border-radius: 2px;
+      text-decoration: none;
+      font-size: .95rem;
+      line-height: 1.2;
+    }
+    .btn-fill { background: var(--cyan); color: var(--bg); }
+    .btn-fill:hover { background: #72F1FF; border-color: #72F1FF; color: var(--bg); }
+    .btn-line { color: var(--cyan); }
+    .btn-line:hover { background: rgba(71, 215, 240, .1); }
+    .intro { margin-top: 1.15rem; color: var(--muted); max-width: 75ch; }
+    .recipe-body {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr);
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    h3 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--amber); }
+    ul, ol { margin: 0; padding-left: 1.35rem; }
+    .ingredients {
+      grid-row: 1 / span 2;
+      align-self: start;
+      background: var(--inner);
+      padding: 1.35rem;
+      border: 1px solid rgba(71, 215, 240, .18);
+    }
+    .ingredients li + li {
+      margin-top: .65rem;
+      padding-top: .65rem;
+      border-top: 1px solid rgba(159, 179, 200, .15);
+    }
+    li::marker { color: var(--cyan); }
+    .instructions li + li, .tips li + li { margin-top: 1.1rem; }
+    .instructions { padding-top: .25rem; }
+    .tips { border-top: 1px solid var(--line); padding-top: 1.5rem; }
+    strong { font-weight: 600; }
+    footer {
+      margin-top: 3.5rem;
+      padding: 1.5rem 0 2rem;
+      border-top: 1px solid rgba(71, 215, 240, .18);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 1.5rem); }
+      header { padding: 2.25rem 0 1.5rem; }
+      .recipe { padding: 1.15rem; }
+      h2 { flex-basis: 100%; }
+      .actions { width: 100%; gap: .5rem; }
+      .btn { flex: 1 1 7rem; padding: .65rem .5rem; text-align: center; }
+      .recipe-body { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; margin-top: 1.5rem; }
+      .ingredients { grid-row: auto; padding: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { color-scheme: light; }
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .wrap { width: 100%; }
+      header, .actions, footer { display: none; }
+      .recipe { background: #fff; border: 0; padding: 0; break-after: page; }
+      .recipe:last-child { break-after: auto; }
+      .intro { color: #333; }
+      h3 { color: #111; }
+      .ingredients { background: #fff; border-color: #bbb; padding: .75rem; }
+      li { break-inside: avoid; }
+      li::marker { color: #111; }
+      .tips { border-color: #bbb; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">From the kitchen</p>
+      <h1>Recipes</h1>
+      <p class="subtitle">Read a recipe here, or download it for later.</p>
+      <ul class="recipe-index" aria-label="Recipe list">
+        <li><a href="#instant-pot-ham-and-bean-soup">Instant Pot Ham and Bean Soup (dry beans, no soak)</a></li>
+      </ul>
+    </header>
+    <main>
+      <div class="recipes">
+        <!-- To add a recipe, add its index link above and another article here, with its own id and download files. -->
+        <article class="recipe" id="instant-pot-ham-and-bean-soup" aria-labelledby="instant-pot-ham-and-bean-soup-title">
+          <div class="recipe-head">
+            <h2 id="instant-pot-ham-and-bean-soup-title">Instant Pot Ham and Bean Soup (dry beans, no soak)</h2>
+            <div class="actions">
+              <a class="btn btn-fill" href="./instant-pot-ham-and-bean-soup.pdf" download="instant-pot-ham-and-bean-soup.pdf">Download PDF</a>
+              <a class="btn btn-line" href="./instant-pot-ham-and-bean-soup.txt" download="instant-pot-ham-and-bean-soup.txt">Download TXT</a>
+            </div>
+          </div>
+          <p class="intro">This uses diced ham and dry white beans (Great Northern or navy work best). No pre-soaking required. Total hands-on time is short; pressure cooking + release takes about 1–1.5 hours.</p>
+          <div class="recipe-body">
+      <section class="ingredients">
+        <h3>Ingredients (about 6–8 servings)</h3>
+        <ul>
+          <li>1 lb (16 oz / ~2–2¼ cups) dry Great Northern or navy beans, sorted and rinsed</li>
+          <li>2 cups diced cooked ham (or a meaty ham hock/bone + extra diced ham)</li>
+          <li>1 medium onion, diced</li>
+          <li>2–3 medium carrots, peeled and sliced or diced</li>
+          <li>2–3 celery stalks, sliced</li>
+          <li>3–4 garlic cloves, minced</li>
+          <li>6–7 cups low-sodium chicken broth (or a mix of broth + water)</li>
+          <li>1–2 bay leaves</li>
+          <li>1 tsp dried thyme (or ½ tsp Italian seasoning)</li>
+          <li>½ tsp black pepper (or to taste)</li>
+          <li>1–2 Tbsp olive oil or neutral oil</li>
+          <li>Salt to taste (add at the end—ham is salty)</li>
+          <li>Optional finish: splash of apple cider vinegar, hot sauce, or fresh parsley</li>
+        </ul>
+      </section>
+      <section class="instructions">
+        <h3>Instructions</h3>
+        <ol>
+          <li><strong>Prep beans:</strong> Sort through the dry beans and remove any debris or bad ones. Rinse well under cold water and drain.</li>
+          <li><strong>Sauté base:</strong> Set Instant Pot to Sauté (normal or high). Add oil. Once hot, add onion, carrots, and celery. Cook 4–5 minutes until softened. Add garlic and cook 30–60 seconds more. (Optional: add a portion of the diced ham here to brown it slightly for extra flavor.) Press Cancel.</li>
+          <li><strong>Add everything:</strong> Stir in the rinsed beans, remaining ham (or nestle in the ham hock/bone), broth, bay leaves, thyme, and black pepper. Scrape the bottom of the pot well to prevent sticking. Liquid should cover the beans by a good amount—do not fill past the max line (beans expand and foam).</li>
+          <li><strong>Pressure cook:</strong> Lock the lid, set valve to Sealing. Select Pressure Cook / Manual on High for 35–40 minutes. (35 minutes is often enough for tender beans; go 40 if your beans are older or you prefer them softer.)</li>
+          <li><strong>Release:</strong> When done, let pressure naturally release for 15–20 minutes, then quick-release any remaining steam. (Full natural release is fine if you have time.)</li>
+          <li><strong>Finish:</strong> Discard bay leaves. If using a bone/hock, remove it, shred the meat, and return it to the pot. Taste and add salt only if needed. For a thicker soup, mash some beans against the side of the pot or with a potato masher. Stir in a splash of vinegar or hot sauce if you want brightness. Serve hot.</li>
+        </ol>
+      </section>
+      <section class="tips">
+        <h3>Tips</h3>
+        <ul>
+          <li><strong>Bean timing:</strong> Unsoaked Great Northern/navy beans are reliably tender after 35–40 minutes high pressure + natural release in most Instant Pots. Check a few beans; if any are still firm, reseal and cook another 5 minutes.</li>
+          <li><strong>Liquid:</strong> Start with 6–7 cups. You can add more broth or water after cooking if the soup is too thick (beans absorb a lot).</li>
+          <li><strong>Salt:</strong> Add sparingly at the end. Smoked ham contributes plenty of saltiness.</li>
+          <li><strong>Variations:</strong> Add a diced potato with the beans, a can of diced tomatoes (stir in after cooking), or a pinch of smoked paprika for extra depth. Leftovers thicken as they cool—thin with broth when reheating.</li>
+          <li><strong>Storage:</strong> Keeps well in the fridge 4–5 days or freezes for months.</li>
+        </ul>
+      </section>
+          </div>
+        </article>
+      </div>
+    </main>
+    <footer>francissi.com</footer>
+  </div>
+</body>
+</html>
